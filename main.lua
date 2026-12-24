@@ -1,0 +1,1444 @@
+-- Online Radio Player
+local RADIO_VERSION = "1.0.0"
+require "import"
+import "android.widget.*"
+import "android.view.*"
+import "android.content.Intent"
+import "android.net.Uri"
+import "android.media.MediaPlayer"
+import "java.util.Locale"
+import "android.os.Handler"
+import "java.lang.Runnable"
+import "android.text.TextWatcher"
+import "android.content.DialogInterface"
+import "android.widget.AdapterView"
+import "java.net.URLEncoder"
+import "android.text.InputType"
+import "java.util.HashMap"
+local cjson = require "cjson"
+local prefs = this.getSharedPreferences("RadioAppPrefs", 0)
+local editor = prefs.edit()
+local api_servers = {
+"https://de1.api.radio-browser.info/json",
+"https://nl1.api.radio-browser.info/json",
+"https://at1.api.radio-browser.info/json",
+"https://all.api.radio-browser.info/json"
+}
+local active_api = ""
+local station_list = {}
+local favorites_list = {}
+local history_list = {}
+local manual_list = {}
+local current_station_index = 1
+local player = nil
+local player_status_tv = nil
+local player_timer_tv = nil
+local btn_play_pause = nil
+local is_init_done = false
+local my_country_code = Locale.getDefault().getCountry()
+local sleep_timer_seconds = 0
+local sleepTimerHandler = Handler()
+local sleepTimerRunnable = nil
+local selected_country_code = "ALL"
+local selected_country_name = "All"
+local sort_options = {
+{name = "Most played", param = "order=clickcount&reverse=true"},
+{name = "Most voted", param = "order=votes&reverse=true"},
+{name = "Trending", param = "order=clicktrend&reverse=true"},
+{name = "Name A-Z", param = "order=name&reverse=false"},
+{name = "Name Z-A", param = "order=name&reverse=true"},
+{name = "Random", param = "order=random&reverse=false"}
+}
+local country_options = {
+{name = "All", code = "ALL"},
+{name = "Andorra", code = "AD"},
+{name = "Các Tiểu vương quốc Ả Rập Thống nhất", code = "AE"},
+{name = "Afghanistan", code = "AF"},
+{name = "Antigua và Barbuda", code = "AG"},
+{name = "Anguilla", code = "AI"},
+{name = "Albania", code = "AL"},
+{name = "Armenia", code = "AM"},
+{name = "Angola", code = "AO"},
+{name = "Nam Cực", code = "AQ"},
+{name = "Argentina", code = "AR"},
+{name = "Samoa thuộc Mỹ", code = "AS"},
+{name = "Áo", code = "AT"},
+{name = "Úc", code = "AU"},
+{name = "Aruba", code = "AW"},
+{name = "Quần đảo Åland", code = "AX"},
+{name = "Azerbaijan", code = "AZ"},
+{name = "Bosnia và Herzegovina", code = "BA"},
+{name = "Barbados", code = "BB"},
+{name = "Bangladesh", code = "BD"},
+{name = "Bỉ", code = "BE"},
+{name = "Burkina Faso", code = "BF"},
+{name = "Bulgaria", code = "BG"},
+{name = "Bahrain", code = "BH"},
+{name = "Burundi", code = "BI"},
+{name = "Benin", code = "BJ"},
+{name = "Saint Barthélemy", code = "BL"},
+{name = "Bermuda", code = "BM"},
+{name = "Brunei", code = "BN"},
+{name = "Bolivia", code = "BO"},
+{name = "Caribe thuộc Hà Lan", code = "BQ"},
+{name = "Brazil", code = "BR"},
+{name = "Bahamas", code = "BS"},
+{name = "Bhutan", code = "BT"},
+{name = "Đảo Bouvet", code = "BV"},
+{name = "Botswana", code = "BW"},
+{name = "Belarus", code = "BY"},
+{name = "Belize", code = "BZ"},
+{name = "Canada", code = "CA"},
+{name = "Quần đảo Cocos", code = "CC"},
+{name = "Cộng hòa Dân chủ Congo", code = "CD"},
+{name = "Cộng hòa Trung Phi", code = "CF"},
+{name = "Congo", code = "CG"},
+{name = "Thụy Sĩ", code = "CH"},
+{name = "Bờ Biển Ngà", code = "CI"},
+{name = "Quần đảo Cook", code = "CK"},
+{name = "Chile", code = "CL"},
+{name = "Cameroon", code = "CM"},
+{name = "Trung Quốc", code = "CN"},
+{name = "Colombia", code = "CO"},
+{name = "Costa Rica", code = "CR"},
+{name = "Cuba", code = "CU"},
+{name = "Cape Verde", code = "CV"},
+{name = "Curaçao", code = "CW"},
+{name = "Đảo Giáng Sinh", code = "CX"},
+{name = "Síp", code = "CY"},
+{name = "Cộng hòa Séc", code = "CZ"},
+{name = "Đức", code = "DE"},
+{name = "Djibouti", code = "DJ"},
+{name = "Đan Mạch", code = "DK"},
+{name = "Dominica", code = "DM"},
+{name = "Cộng hòa Dominica", code = "DO"},
+{name = "Algeria", code = "DZ"},
+{name = "Ecuador", code = "EC"},
+{name = "Estonia", code = "EE"},
+{name = "Ai Cập", code = "EG"},
+{name = "Tây Sahara", code = "EH"},
+{name = "Eritrea", code = "ER"},
+{name = "Tây Ban Nha", code = "ES"},
+{name = "Ethiopia", code = "ET"},
+{name = "Phần Lan", code = "FI"},
+{name = "Fiji", code = "FJ"},
+{name = "Quần đảo Falkland", code = "FK"},
+{name = "Micronesia", code = "FM"},
+{name = "Quần đảo Faroe", code = "FO"},
+{name = "Pháp", code = "FR"},
+{name = "Gabon", code = "GA"},
+{name = "Vương quốc Anh", code = "GB"},
+{name = "Grenada", code = "GD"},
+{name = "Gruzia", code = "GE"},
+{name = "Guiana thuộc Pháp", code = "GF"},
+{name = "Guernsey", code = "GG"},
+{name = "Ghana", code = "GH"},
+{name = "Gibraltar", code = "GI"},
+{name = "Greenland", code = "GL"},
+{name = "Gambia", code = "GM"},
+{name = "Guinea", code = "GN"},
+{name = "Guadeloupe", code = "GP"},
+{name = "Guinea Xích Đạo", code = "GQ"},
+{name = "Hy Lạp", code = "GR"},
+{name = "Nam Georgia và Quần đảo Nam Sandwich", code = "GS"},
+{name = "Guatemala", code = "GT"},
+{name = "Guam", code = "GU"},
+{name = "Guinea-Bissau", code = "GW"},
+{name = "Guyana", code = "GY"},
+{name = "Hồng Kông", code = "HK"},
+{name = "Đảo Heard và Quần đảo McDonald", code = "HM"},
+{name = "Honduras", code = "HN"},
+{name = "Croatia", code = "HR"},
+{name = "Haiti", code = "HT"},
+{name = "Hungary", code = "HU"},
+{name = "Indonesia", code = "ID"},
+{name = "Ireland", code = "IE"},
+{name = "Israel", code = "IL"},
+{name = "Đảo Man", code = "IM"},
+{name = "Ấn Độ", code = "IN"},
+{name = "Lãnh thổ Ấn Độ Dương thuộc Anh", code = "IO"},
+{name = "Iraq", code = "IQ"},
+{name = "Iran", code = "IR"},
+{name = "Iceland", code = "IS"},
+{name = "Ý", code = "IT"},
+{name = "Jersey", code = "JE"},
+{name = "Jamaica", code = "JM"},
+{name = "Jordan", code = "JO"},
+{name = "Nhật Bản", code = "JP"},
+{name = "Kenya", code = "KE"},
+{name = "Kyrgyzstan", code = "KG"},
+{name = "Campuchia", code = "KH"},
+{name = "Kiribati", code = "KI"},
+{name = "Comoros", code = "KM"},
+{name = "Saint Kitts và Nevis", code = "KN"},
+{name = "Triều Tiên", code = "KP"},
+{name = "Hàn Quốc", code = "KR"},
+{name = "Kuwait", code = "KW"},
+{name = "Quần đảo Cayman", code = "KY"},
+{name = "Kazakhstan", code = "KZ"},
+{name = "Lào", code = "LA"},
+{name = "Lebanon", code = "LB"},
+{name = "Saint Lucia", code = "LC"},
+{name = "Liechtenstein", code = "LI"},
+{name = "Sri Lanka", code = "LK"},
+{name = "Liberia", code = "LR"},
+{name = "Lesotho", code = "LS"},
+{name = "Litva", code = "LT"},
+{name = "Luxembourg", code = "LU"},
+{name = "Latvia", code = "LV"},
+{name = "Libya", code = "LY"},
+{name = "Maroc", code = "MA"},
+{name = "Monaco", code = "MC"},
+{name = "Moldova", code = "MD"},
+{name = "Montenegro", code = "ME"},
+{name = "Saint Martin", code = "MF"},
+{name = "Madagascar", code = "MG"},
+{name = "Quần đảo Marshall", code = "MH"},
+{name = "Bắc Macedonia", code = "MK"},
+{name = "Mali", code = "ML"},
+{name = "Myanmar", code = "MM"},
+{name = "Mông Cổ", code = "MN"},
+{name = "Ma Cao", code = "MO"},
+{name = "Quần đảo Bắc Mariana", code = "MP"},
+{name = "Martinique", code = "MQ"},
+{name = "Mauritania", code = "MR"},
+{name = "Montserrat", code = "MS"},
+{name = "Malta", code = "MT"},
+{name = "Mauritius", code = "MU"},
+{name = "Maldives", code = "MV"},
+{name = "Malawi", code = "MW"},
+{name = "Mexico", code = "MX"},
+{name = "Malaysia", code = "MY"},
+{name = "Mozambique", code = "MZ"},
+{name = "Namibia", code = "NA"},
+{name = "New Caledonia", code = "NC"},
+{name = "Niger", code = "NE"},
+{name = "Đảo Norfolk", code = "NF"},
+{name = "Nigeria", code = "NG"},
+{name = "Nicaragua", code = "NI"},
+{name = "Hà Lan", code = "NL"},
+{name = "Na Uy", code = "NO"},
+{name = "Nepal", code = "NP"},
+{name = "Nauru", code = "NR"},
+{name = "Niue", code = "NU"},
+{name = "New Zealand", code = "NZ"},
+{name = "Oman", code = "OM"},
+{name = "Panama", code = "PA"},
+{name = "Peru", code = "PE"},
+{name = "Polynesia thuộc Pháp", code = "PF"},
+{name = "Papua New Guinea", code = "PG"},
+{name = "Philippines", code = "PH"},
+{name = "Pakistan", code = "PK"},
+{name = "Ba Lan", code = "PL"},
+{name = "Saint Pierre và Miquelon", code = "PM"},
+{name = "Quần đảo Pitcairn", code = "PN"},
+{name = "Puerto Rico", code = "PR"},
+{name = "Palestine", code = "PS"},
+{name = "Bồ Đào Nha", code = "PT"},
+{name = "Palau", code = "PW"},
+{name = "Paraguay", code = "PY"},
+{name = "Qatar", code = "QA"},
+{name = "Réunion", code = "RE"},
+{name = "Romania", code = "RO"},
+{name = "Serbia", code = "RS"},
+{name = "Nga", code = "RU"},
+{name = "Rwanda", code = "RW"},
+{name = "Ả Rập Xê Út", code = "SA"},
+{name = "Quần đảo Solomon", code = "SB"},
+{name = "Seychelles", code = "SC"},
+{name = "Sudan", code = "SD"},
+{name = "Thụy Điển", code = "SE"},
+{name = "Singapore", code = "SG"},
+{name = "Saint Helena", code = "SH"},
+{name = "Slovenia", code = "SI"},
+{name = "Svalbard và Jan Mayen", code = "SJ"},
+{name = "Slovakia", code = "SK"},
+{name = "Sierra Leone", code = "SL"},
+{name = "San Marino", code = "SM"},
+{name = "Senegal", code = "SN"},
+{name = "Somalia", code = "SO"},
+{name = "Suriname", code = "SR"},
+{name = "Nam Sudan", code = "SS"},
+{name = "São Tomé và Príncipe", code = "ST"},
+{name = "El Salvador", code = "SV"},
+{name = "Sint Maarten", code = "SX"},
+{name = "Syria", code = "SY"},
+{name = "Eswatini", code = "SZ"},
+{name = "Quần đảo Turks và Caicos", code = "TC"},
+{name = "Chad", code = "TD"},
+{name = "Vùng đất phía Nam thuộc Pháp", code = "TF"},
+{name = "Togo", code = "TG"},
+{name = "Thái Lan", code = "TH"},
+{name = "Tajikistan", code = "TJ"},
+{name = "Tokelau", code = "TK"},
+{name = "Đông Timor", code = "TL"},
+{name = "Turkmenistan", code = "TM"},
+{name = "Tunisia", code = "TN"},
+{name = "Tonga", code = "TO"},
+{name = "Thổ Nhĩ Kỳ", code = "TR"},
+{name = "Trinidad và Tobago", code = "TT"},
+{name = "Tuvalu", code = "TV"},
+{name = "Đài Loan", code = "TW"},
+{name = "Tanzania", code = "TZ"},
+{name = "Ukraine", code = "UA"},
+{name = "Uganda", code = "UG"},
+{name = "Các tiểu đảo xa của Hoa Kỳ", code = "UM"},
+{name = "Hoa Kỳ", code = "US"},
+{name = "Uruguay", code = "UY"},
+{name = "Uzbekistan", code = "UZ"},
+{name = "Vatican", code = "VA"},
+{name = "Saint Vincent và Grenadines", code = "VC"},
+{name = "Venezuela", code = "VE"},
+{name = "Quần đảo Virgin thuộc Anh", code = "VG"},
+{name = "Quần đảo Virgin thuộc Mỹ", code = "VI"},
+{name = "Việt Nam", code = "VN"},
+{name = "Vanuatu", code = "VU"},
+{name = "Wallis và Futuna", code = "WF"},
+{name = "Samoa", code = "WS"},
+{name = "Kosovo", code = "XK"},
+{name = "Yemen", code = "YE"},
+{name = "Mayotte", code = "YT"},
+{name = "Nam Phi", code = "ZA"},
+{name = "Zambia", code = "ZM"},
+{name = "Zimbabwe", code = "ZW"}
+}
+local function speakText(text)
+if service and service.speak then
+service.speak(text)
+end
+end
+local function loadFavorites()
+local fav_json = prefs.getString("favorites", "[]")
+favorites_list = cjson.decode(fav_json)
+end
+local function saveFavorites()
+editor.putString("favorites", cjson.encode(favorites_list))
+editor.apply()
+end
+local function isFavorite(url)
+for i, v in ipairs(favorites_list) do
+if v.url == url then return i end
+end
+return false
+end
+local function loadHistory()
+local hist_json = prefs.getString("history", "[]")
+history_list = cjson.decode(hist_json)
+end
+local function saveHistory()
+editor.putString("history", cjson.encode(history_list))
+editor.apply()
+end
+local function loadManual()
+local man_json = prefs.getString("manual_radios", "[]")
+manual_list = cjson.decode(man_json)
+end
+local function saveManual()
+editor.putString("manual_radios", cjson.encode(manual_list))
+editor.apply()
+end
+local function addToHistory(station)
+for i, v in ipairs(history_list) do
+if v.url == station.url then
+table.remove(history_list, i)
+break
+end
+end
+table.insert(history_list, 1, station)
+if #history_list > 100 then
+table.remove(history_list, #history_list)
+end
+saveHistory()
+end
+local function releasePlayer()
+if player ~= nil then
+if player.isPlaying() then player.stop() end
+player.release()
+player = nil
+end
+end
+local function toggleLoadingState(isLoading, message)
+if isLoading then
+tv_loading.setText(message or "Loading...")
+tv_loading.setVisibility(View.VISIBLE)
+lv_stations.setVisibility(View.GONE)
+else
+tv_loading.setVisibility(View.GONE)
+lv_stations.setVisibility(View.VISIBLE)
+end
+end
+local function renderList(data, adapter, success_message)
+station_list = data
+adapter.clear()
+for i=1, #data do
+adapter.add(data[i].name)
+end
+adapter.notifyDataSetChanged()
+if success_message then
+speakText(success_message)
+end
+end
+-- The owner must publish these radio files at this approved repository first.
+-- Empty keeps network features disabled without affecting Radio Browser or local data.
+local RADIO_REPO = "samiullah03444428450-boop/Sami_Sky_Radio"
+local RADIO_ROOT = RADIO_REPO ~= "" and ("https://raw.githubusercontent.com/" .. RADIO_REPO .. "/main/") or nil
+local RADIO_PAGE = RADIO_REPO ~= "" and ("https://github.com/" .. RADIO_REPO) or nil
+local COMMUNITY_MODE = 4 -- Spinner indices are zero-based; preserve existing preferences.
+local COMMUNITY_INTERVAL = 30 * 60 * 1000
+local COMMUNITY_CACHE = "radio_community_stations_v1"
+local MAX_CATALOGUE_BYTES = 2 * 1024 * 1024
+local MAX_UPDATE_BYTES = 512 * 1024
+local community = {stations = {}, state = "never", busy = false}
+local radioDialogOpen = false
+local radioHandler = Handler()
+local communityTick, updateTick, updateDialog, updateBusy
+local runningScript = debug and debug.getinfo and debug.getinfo(1, "S").source or ""
+local function trim(s)
+  return (s:match("^%s*(.-)%s*$"))
+end
+local function radioToast(s)
+  Toast.makeText(this, s, Toast.LENGTH_LONG).show()
+end
+local function openRadioPage(url)
+  if not url then radioToast("The radio project is not published yet.") return end
+  local ok = pcall(function()
+    local intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    local context = service or this
+    context.startActivity(intent)
+  end)
+  if not ok then radioToast("Could not open the browser.") end
+end
+local function stationUrl(raw)
+  if type(raw) ~= "string" or #raw > 2048 then return nil end
+  local url = trim(raw)
+  if url:find("[%s%c\\]") or url:find("#", 1, true) then return nil end
+  local authority = url:match("^https?://([^/?#]+)")
+  if not authority then return nil end
+  local host, port = authority:match("^([%w%.%-]+):?(%d*)$")
+  if not host or (port ~= "" and (tonumber(port) < 1 or tonumber(port) > 65535)) then return nil end
+  host = host:lower()
+  if not host:match("%.[a-z][a-z%d%-]*$") or host:find("%.%.") or
+     host:match("%.localhost$") or host:match("%.local$") or
+     host:match("%.internal$") or host:match("%.onion$") then return nil end
+  return url
+end
+local function decodeCommunity(body)
+  if type(body) ~= "string" or #body > MAX_CATALOGUE_BYTES then return nil end
+  -- cjson maps both [] and {} to an empty Lua table, so require an array.
+  if not body:match("^%s*%[") then return nil end
+  local ok, data = pcall(cjson.decode, body)
+  if not ok or type(data) ~= "table" or #data > 5000 then return nil end
+  local stations, seen = {}, {}
+  for _, row in ipairs(data) do
+    if type(row) ~= "table" or type(row.name) ~= "string" or #row.name > 300 then return nil end
+    local name, url = trim(row.name), stationUrl(row.url)
+    if name == "" or name:find("%c") or not url then return nil end
+    if not seen[url] then
+      local code = type(row.countrycode) == "string" and row.countrycode:upper() or ""
+      if not code:match("^[A-Z][A-Z]$") then code = "" end
+      stations[#stations + 1] = {name = name, url = url, countrycode = code}
+      seen[url] = true
+    end
+  end
+  return stations
+end
+local function startCommunity(options)
+  local saved = prefs.getString(COMMUNITY_CACHE, "")
+  community.stations = decodeCommunity(saved) or {}
+  community.saved = saved
+  community.state = RADIO_ROOT and "never" or "unpublished"
+  local function refresh(notify)
+    if not RADIO_ROOT then
+      if notify then radioToast("The shared station list is not published yet.") end
+      return
+    end
+    if community.busy then
+      if notify then radioToast("Already refreshing shared stations.") end
+      return
+    end
+    community.busy = true
+    local function completed(code, body)
+      community.busy = false
+      local stations = code == 200 and decodeCommunity(body) or nil
+      local priorState, priorBody = community.state, community.saved
+      if stations then
+        community.stations, community.saved, community.state = stations, body, "fresh"
+        if body ~= priorBody then prefs.edit().putString(COMMUNITY_CACHE, body).apply() end
+      else
+        community.state = "offline"
+      end
+      if not radioDialogOpen then return end
+      if spin_view.getSelectedItemPosition() == COMMUNITY_MODE and
+         (community.saved ~= priorBody or community.state ~= priorState) then
+        reloadData(options.adapter, edt_search.getText().toString(), true)
+      end
+      if notify then
+        radioToast(stations and ("Shared station list refreshed (" .. #stations .. ").") or
+          "Couldn't refresh shared stations. Keeping the last saved list.")
+      end
+    end
+    if not pcall(Http.get, RADIO_ROOT .. "stations.json", completed) then completed(-1) end
+  end
+  refresh(false)
+  if RADIO_ROOT then
+    communityTick = Runnable{run = function()
+      if not radioDialogOpen then return end
+      refresh(false)
+      radioHandler.postDelayed(communityTick, COMMUNITY_INTERVAL)
+    end}
+    radioHandler.postDelayed(communityTick, COMMUNITY_INTERVAL)
+  end
+  return refresh
+end
+local function versionParts(raw)
+  if type(raw) ~= "string" or #raw > 32 then return nil end
+  local text = trim(raw)
+  local a, b, c = text:match("^(%d+)%.(%d+)%.(%d+)$")
+  if not a or #a > 5 or #b > 5 or #c > 5 then return nil end
+  return {tonumber(a), tonumber(b), tonumber(c)}, text
+end
+local function isNewVersion(candidate, baseline)
+  local a, b = versionParts(candidate), versionParts(baseline)
+  if not a or not b then return false end
+  for i = 1, 3 do
+    if a[i] ~= b[i] then return a[i] > b[i] end
+  end
+  return false
+end
+local function radioVersionIn(body)
+  return body:match('^%-%- Online Radio Player\r?\nlocal RADIO_VERSION = "([%d%.]+)"\r?\n')
+end
+local function writeRadioFile(path, body)
+  local f = io.open(path, "wb")
+  if not f then return false end
+  local written = f:write(body)
+  local closed = f:close()
+  return written and closed
+end
+local function installRadioUpdate(body, expectedVersion, source)
+  if type(body) ~= "string" or #body > MAX_UPDATE_BYTES or body:find("\0", 1, true) or
+     radioVersionIn(body) ~= expectedVersion then return false end
+  local compile = loadstring or load
+  -- Compilation checks syntax only. Never execute downloaded code here.
+  if not compile or not compile(body, "@radio-update") then return false end
+  local path = source:match("^@(/[^\r\n]+/main%.lua)$")
+  if not path then return false end
+  local current = io.open(path, "rb")
+  if not current then return false end
+  local original = current:read(MAX_UPDATE_BYTES + 1)
+  current:close()
+  if not original or #original > MAX_UPDATE_BYTES or radioVersionIn(original) ~= RADIO_VERSION then return false end
+  local temp, backupTemp, backup = path .. ".radio-new", path .. ".backup-new", path .. ".bak"
+  if not writeRadioFile(temp, body) or not writeRadioFile(backupTemp, original) or
+     not os.rename(backupTemp, backup) or not os.rename(temp, path) then
+    os.remove(temp)
+    os.remove(backupTemp)
+    return false
+  end
+  return true
+end
+local function checkRadioUpdate(manual)
+  if not RADIO_ROOT then
+    if manual then radioToast("The radio update channel is not published yet.") end
+    return
+  end
+  if not radioDialogOpen or updateDialog or updateBusy then return end
+  updateBusy = true
+  local function checked(code, body)
+    updateBusy = false
+    if not radioDialogOpen then return end
+    local parts, online = versionParts(body)
+    if code ~= 200 or not parts then
+      if manual then radioToast("Could not check for plugin updates.") end
+      return
+    end
+    if not isNewVersion(online, RADIO_VERSION) then
+      if manual then radioToast("You're on the latest available version (" .. RADIO_VERSION .. ").") end
+      return
+    end
+    local function fetchUpdate()
+      if updateBusy then return end
+      updateBusy = true
+      local function downloaded(responseCode, sourceText)
+        updateBusy = false
+        if not radioDialogOpen then return end
+        local ok, installed = false, false
+        if responseCode == 200 then ok, installed = pcall(installRadioUpdate, sourceText, online, runningScript) end
+        if ok and installed then
+          radioToast("Updated to " .. online .. ". Close and reopen the plugin to use it.")
+        else
+          radioToast("Couldn't install in place. Your plugin was kept. Use Downloads to import the .ppk.")
+        end
+      end
+      if not pcall(Http.get, RADIO_ROOT .. "main.lua", downloaded) then downloaded(-1) end
+    end
+    local d = LuaDialog(this)
+    updateDialog = d
+    d.setTitle("Update Available")
+    d.setView(loadlayout{LinearLayout, orientation = "vertical", padding = "16dp",
+      {TextView, text = "Online Radio Player " .. online .. " is available. Installed: " .. RADIO_VERSION .. ".",
+        layout_width = "fill", layout_height = "wrap_content"},
+      {Button, text = "Update", onClick = function() d.dismiss(); fetchUpdate() end,
+        layout_width = "fill", layout_height = "wrap_content"},
+      {Button, text = "Downloads", onClick = function() d.dismiss(); openRadioPage(RADIO_PAGE .. "/releases") end,
+        layout_width = "fill", layout_height = "wrap_content"},
+      {Button, text = "Later", onClick = function() d.dismiss() end,
+        layout_width = "fill", layout_height = "wrap_content"}})
+    d.setOnDismissListener(DialogInterface.OnDismissListener{onDismiss = function() updateDialog = nil end})
+    d.show()
+  end
+  if not pcall(Http.get, RADIO_ROOT .. "version.txt", checked) then checked(-1) end
+end
+
+local function getLimitValue()
+local val = edt_limit.getText().toString()
+if val == nil or val == "" then return "1000" end
+local num = tonumber(val)
+if not num or num <= 0 then return "1000" end
+return tostring(math.floor(num))
+end
+local function showAddManualDialog(adapter)
+local addLayout = {
+LinearLayout,
+orientation = "vertical",
+layout_width = "fill",
+layout_height = "wrap_content",
+padding = "16dp",
+{EditText,
+id = "edt_manual_name",
+hint = "Radio station name",
+layout_width = "fill",
+layout_height = "wrap_content",
+},
+{EditText,
+id = "edt_manual_url",
+hint = "Stream URL",
+layout_width = "fill",
+layout_height = "wrap_content",
+layout_marginTop = "10dp",
+},
+{LinearLayout,
+orientation = "horizontal",
+layout_width = "fill",
+layout_height = "wrap_content",
+layout_marginTop = "15dp",
+{Button,
+text = "Cancel",
+layout_width = "0dp",
+layout_height = "wrap_content",
+layout_weight = 1,
+onClick = function() addDlg.dismiss() end
+},
+{Button,
+text = "OK",
+layout_width = "0dp",
+layout_height = "wrap_content",
+layout_weight = 1,
+onClick = function()
+local name = edt_manual_name.getText().toString()
+local url = edt_manual_url.getText().toString()
+if name ~= "" and url ~= "" then
+table.insert(manual_list, {name = name, url = url})
+saveManual()
+speakText("Added station " .. name)
+addDlg.dismiss()
+reloadData(adapter, edt_search.getText().toString())
+else
+Toast.makeText(this, "Please enter all information", Toast.LENGTH_SHORT).show()
+end
+end
+}
+}
+}
+addDlg = LuaDialog(this)
+addDlg.setView(loadlayout(addLayout))
+addDlg.setTitle("Add Manual Radio")
+addDlg.show()
+end
+local radioRequestEpoch = 0
+function reloadData(adapter, query, quiet)
+if not radioDialogOpen then return end
+radioRequestEpoch = radioRequestEpoch + 1
+local epoch = radioRequestEpoch
+query = query or ""
+local view_mode = spin_view.getSelectedItemPosition()
+if not is_init_done and view_mode == 0 then return end
+local sort_idx = spin_sort.getSelectedItemPosition() + 1
+local sort_param = sort_options[sort_idx].param
+local cty_code = selected_country_code
+local limit_val = getLimitValue()
+btn_refresh_shared.setVisibility(view_mode == COMMUNITY_MODE and View.VISIBLE or View.GONE)
+btn_submit_shared.setVisibility(view_mode == COMMUNITY_MODE and View.VISIBLE or View.GONE)
+if view_mode == COMMUNITY_MODE then
+ll_context_actions.setVisibility(View.VISIBLE)
+btn_clear_history.setVisibility(View.GONE)
+btn_add_manual.setVisibility(View.GONE)
+btn_clear_manual.setVisibility(View.GONE)
+elseif view_mode == 2 then -- History
+ll_context_actions.setVisibility(View.VISIBLE)
+btn_clear_history.setVisibility(View.VISIBLE)
+btn_add_manual.setVisibility(View.GONE)
+btn_clear_manual.setVisibility(View.GONE)
+elseif view_mode == 3 then -- Manual
+ll_context_actions.setVisibility(View.VISIBLE)
+btn_clear_history.setVisibility(View.GONE)
+btn_add_manual.setVisibility(View.VISIBLE)
+btn_clear_manual.setVisibility(View.VISIBLE)
+else
+ll_context_actions.setVisibility(View.GONE)
+end
+if view_mode == COMMUNITY_MODE then
+local result = {}
+local q = query:lower()
+for _, station in ipairs(community.stations) do
+  if (cty_code == "ALL" or station.countrycode == cty_code) and
+     (q == "" or station.name:lower():find(q, 1, true)) then
+    result[#result + 1] = station
+  end
+end
+local sortChoice = spin_sort.getSelectedItemPosition()
+if sortChoice == 3 or sortChoice == 4 then
+  table.sort(result, function(a, b)
+    if sortChoice == 3 then return a.name:lower() < b.name:lower() end
+    return a.name:lower() > b.name:lower()
+  end)
+end
+for i = #result, (tonumber(limit_val) or 1000) + 1, -1 do result[i] = nil end
+local suffix = community.state == "offline" and " (last saved list)" or ""
+if #result == 0 then
+  renderList({}, adapter)
+  local message = "No matching community stations."
+  if community.state == "unpublished" then message = "The shared station list is not published yet."
+  elseif community.busy or community.state == "never" then message = "Loading shared stations..."
+  elseif community.state == "offline" and #community.stations == 0 then message = "Can't reach the shared list. No saved stations yet."
+  elseif #community.stations == 0 then message = "No community stations yet." end
+  toggleLoadingState(true, message)
+  if not quiet then speakText(message) end
+else
+  toggleLoadingState(false)
+  local message = "Loaded " .. #result .. " community stations" .. suffix
+  renderList(result, adapter, not quiet and message or nil)
+end
+return
+elseif view_mode == 1 then -- Favorites
+local filtered = {}
+for i, v in ipairs(favorites_list) do
+if query == "" or string.find(string.lower(v.name), string.lower(query), 1, true) then
+table.insert(filtered, v)
+end
+end
+toggleLoadingState(false)
+renderList(filtered, adapter, "Loaded " .. #filtered .. " favorite stations")
+return
+elseif view_mode == 2 then -- History
+local filtered = {}
+for i, v in ipairs(history_list) do
+if query == "" or string.find(string.lower(v.name), string.lower(query), 1, true) then
+table.insert(filtered, v)
+end
+end
+toggleLoadingState(false)
+renderList(filtered, adapter, "Loaded " .. #filtered .. " stations from history")
+return
+elseif view_mode == 3 then -- Manual
+local filtered = {}
+for i, v in ipairs(manual_list) do
+if query == "" or string.find(string.lower(v.name), string.lower(query), 1, true) then
+table.insert(filtered, v)
+end
+end
+toggleLoadingState(false)
+renderList(filtered, adapter, "Loaded " .. #filtered .. " manual stations")
+return
+end
+if query ~= "" then
+toggleLoadingState(true, "Advanced searching...")
+local tokens = {}
+for token in string.gmatch(query, "%S+") do
+table.insert(tokens, token)
+end
+if #tokens == 0 then table.insert(tokens, "") end
+local discovery_limit = math.max(tonumber(limit_val) or 1000, 10000)
+local base_params = "limit=" .. discovery_limit .. "&order=votes&reverse=true&hidebroken=true"
+if cty_code ~= "ALL" then
+base_params = base_params .. "&countrycode=" .. cty_code
+end
+local urls = {}
+for i, token in ipairs(tokens) do
+local encoded = URLEncoder.encode(token, "UTF-8")
+table.insert(urls, active_api .. "/stations/search?" .. base_params .. "&name=" .. encoded)
+table.insert(urls, active_api .. "/stations/search?" .. base_params .. "&tag=" .. encoded)
+table.insert(urls, active_api .. "/stations/search?" .. base_params .. "&country=" .. encoded)
+end
+local expected_responses = #urls
+local completed_responses = 0
+local seen_stations = {}
+local any_success = false
+for i, url in ipairs(urls) do
+Http.get(url, function(code, content)
+if not radioDialogOpen or epoch ~= radioRequestEpoch then return end
+completed_responses = completed_responses + 1
+if code == 200 then
+any_success = true
+local success, data = pcall(cjson.decode, content)
+if success and type(data) == "table" then
+for j=1, #data do
+local s = data[j]
+local uid = s.stationuuid
+if uid and uid ~= "" and not seen_stations[uid] then
+seen_stations[uid] = s
+end
+end
+end
+end
+if completed_responses == expected_responses then
+if not any_success then
+toggleLoadingState(true, "Connection error!")
+return
+end
+local filtered = {}
+for uid, s in pairs(seen_stations) do
+local is_match = true
+local haystack = string.lower((s.name or "") .. " " .. (s.countrycode or "") .. " " .. (s.country or "") .. " " .. (s.tags or ""))
+for _, token in ipairs(tokens) do
+if not string.find(haystack, string.lower(token), 1, true) then
+is_match = false
+break
+end
+end
+if is_match then
+table.insert(filtered, s)
+end
+end
+table.sort(filtered, function(a, b)
+local vA = tonumber(a.votes) or 0
+local vB = tonumber(b.votes) or 0
+return vA > vB
+end)
+local final_limit = tonumber(limit_val) or 1000
+local result = {}
+for j=1, math.min(#filtered, final_limit) do
+table.insert(result, {name = filtered[j].name, url = filtered[j].url_resolved})
+end
+toggleLoadingState(false)
+if #result == 0 then
+toggleLoadingState(true, "No matching stations found!")
+speakText("No results found")
+else
+renderList(result, adapter, "Found " .. #result .. " results")
+end
+end
+end)
+end
+elseif cty_code ~= "ALL" then
+toggleLoadingState(true, "Loading country data...")
+local params = "limit=" .. limit_val .. "&" .. sort_param .. "&countrycode=" .. cty_code .. "&hidebroken=true"
+local search_url = active_api .. "/stations/bycountrycodeexact/" .. cty_code .. "?" .. params
+Http.get(search_url, function(code, content)
+if not radioDialogOpen or epoch ~= radioRequestEpoch then return end
+if code == 200 then
+local success, data = pcall(cjson.decode, content)
+local result = {}
+if success and type(data) == "table" then
+for i=1, #data do
+table.insert(result, {name = data[i].name, url = data[i].url_resolved})
+end
+end
+toggleLoadingState(false)
+if #result == 0 then
+toggleLoadingState(true, "No stations available!")
+else
+renderList(result, adapter, "Loaded " .. #result .. " stations")
+end
+else
+toggleLoadingState(true, "Connection error!")
+end
+end)
+else
+toggleLoadingState(true, "Loading station list...")
+local global_url = active_api .. "/stations/topvote/1000?hidebroken=true"
+local country_url = active_api .. "/stations/bycountrycodeexact/" .. my_country_code .. "?limit=1000&order=votes&reverse=true&hidebroken=true"
+local completed = 0
+local expected = 2
+local global_data = {}
+local local_data = {}
+local function processMerge()
+local merged = {}
+for i=1, #local_data do table.insert(merged, local_data[i]) end
+for i=1, #global_data do table.insert(merged, global_data[i]) end
+local final_result = {}
+local seen = {}
+for i=1, #merged do
+local s = merged[i]
+local uid = s.stationuuid
+if uid and uid ~= "" and not seen[uid] then
+seen[uid] = true
+table.insert(final_result, {name = s.name, url = s.url_resolved})
+end
+end
+toggleLoadingState(false)
+renderList(final_result, adapter, "Loaded a total of " .. #final_result .. " stations")
+end
+Http.get(global_url, function(code, content)
+if not radioDialogOpen or epoch ~= radioRequestEpoch then return end
+completed = completed + 1
+if code == 200 then
+local success, data = pcall(cjson.decode, content)
+if success and type(data) == "table" then global_data = data end
+end
+if completed == expected then processMerge() end
+end)
+Http.get(country_url, function(code, content)
+if not radioDialogOpen or epoch ~= radioRequestEpoch then return end
+completed = completed + 1
+if code == 200 then
+local success, data = pcall(cjson.decode, content)
+if success and type(data) == "table" then local_data = data end
+end
+if completed == expected then processMerge() end
+end)
+end
+end
+local function showCountryDialog(main_adapter)
+local cty_adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1)
+for i=1, #country_options do
+cty_adapter.add(country_options[i].name)
+end
+local ctyLayout = {
+LinearLayout,
+orientation = "vertical",
+layout_width = "fill",
+layout_height = "fill",
+padding = "10dp",
+{EditText,
+id = "edt_search_country",
+hint = "Search country...",
+layout_width = "fill",
+layout_height = "wrap_content",
+singleLine = true,
+},
+{ListView,
+id = "lv_countries",
+layout_width = "fill",
+layout_height = "0dp",
+layout_weight = 1,
+adapter = cty_adapter,
+},
+{Button,
+text = "Close",
+layout_width = "fill",
+layout_height = "wrap_content",
+onClick = function() ctyDlg.dismiss() end
+}
+}
+ctyDlg = LuaDialog(this)
+ctyDlg.setView(loadlayout(ctyLayout))
+ctyDlg.setTitle("Select Country")
+local current_filtered_options = country_options
+edt_search_country.addTextChangedListener(TextWatcher{
+onTextChanged = function(text)
+local query = tostring(text):lower()
+cty_adapter.clear()
+current_filtered_options = {}
+for i=1, #country_options do
+if string.find(country_options[i].name:lower(), query, 1, true) then
+cty_adapter.add(country_options[i].name)
+table.insert(current_filtered_options, country_options[i])
+end
+end
+cty_adapter.notifyDataSetChanged()
+end
+})
+lv_countries.setOnItemClickListener(AdapterView.OnItemClickListener{
+onItemClick = function(parent, view, position, id)
+local selected = current_filtered_options[position + 1]
+selected_country_code = selected.code
+selected_country_name = selected.name
+btn_country.setText(selected.name)
+editor.putString("country_code", selected.code).apply()
+editor.putString("country_name", selected.name).apply()
+ctyDlg.dismiss()
+reloadData(main_adapter, edt_search.getText().toString())
+end
+})
+ctyDlg.show()
+end
+local function findFastestServerAndStart(adapter)
+local check_count = 0
+local found = false
+if spin_view.getSelectedItemPosition() == 0 then toggleLoadingState(true, "Connecting to Radio servers...") end
+for i=1, #api_servers do
+Http.get(api_servers[i] .. "/stats", function(code, content)
+if found or not radioDialogOpen then return end
+if code == 200 then
+found = true
+active_api = api_servers[i]
+is_init_done = true
+if spin_view.getSelectedItemPosition() == 0 then reloadData(adapter, edt_search.getText().toString()) end
+end
+check_count = check_count + 1
+if check_count == #api_servers and not found then
+active_api = "https://all.api.radio-browser.info/json"
+is_init_done = true
+if spin_view.getSelectedItemPosition() == 0 then reloadData(adapter, edt_search.getText().toString()) end
+end
+end)
+end
+end
+local function updatePlayerStatus(text)
+if player_status_tv then player_status_tv.setText(text) end
+end
+local function formatTimerText(seconds)
+if seconds <= 0 then return "" end
+local m = math.floor(seconds / 60)
+local s = seconds % 60
+return string.format("Sleep timer: %02d:%02d", m, s)
+end
+local function playStationInner(station, useSpoof)
+releasePlayer()
+updatePlayerStatus("Status: Loading " .. station.name .. "...")
+if btn_play_pause then btn_play_pause.setText("Pause") end
+player = MediaPlayer()
+if useSpoof then
+local headers = HashMap()
+headers.put("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36")
+local success = pcall(function()
+player.setDataSource(this, Uri.parse(station.url), headers)
+end)
+if not success then
+return playStationInner(station, false)
+end
+else
+player.setDataSource(station.url)
+end
+player.setOnPreparedListener(MediaPlayer.OnPreparedListener{
+onPrepared = function(mp)
+mp.start()
+updatePlayerStatus("Status: Playing " .. station.name)
+end
+})
+player.setOnErrorListener(MediaPlayer.OnErrorListener{
+onError = function(mp, what, extra)
+if useSpoof then
+playStationInner(station, false)
+else
+updatePlayerStatus("Status: Connection error for this station!")
+end
+return true
+end
+})
+player.prepareAsync()
+end
+local play_queue = {}
+local function playStation(index)
+if index < 1 or index > #play_queue then return end
+current_station_index = index
+local station = play_queue[index]
+addToHistory(station)
+playStationInner(station, true)
+end
+local function showTimerDialog()
+local options = {"Timer off", "15 minutes", "30 minutes", "45 minutes", "60 minutes", "120 minutes"}
+local timerAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, options)
+local timerLayout = {
+LinearLayout,
+orientation = "vertical",
+layout_width = "fill",
+layout_height = "wrap_content",
+{ListView,
+id = "lv_timer",
+layout_width = "fill",
+layout_height = "wrap_content",
+adapter = timerAdapter
+},
+{Button,
+text = "Close",
+layout_width = "fill",
+layout_height = "wrap_content",
+onClick = function() timerDlg.dismiss() end
+}
+}
+timerDlg = LuaDialog(this)
+timerDlg.setView(loadlayout(timerLayout))
+timerDlg.setTitle("Select sleep timer")
+lv_timer.setOnItemClickListener(AdapterView.OnItemClickListener{
+onItemClick = function(parent, view, position, id)
+if position == 0 then
+sleep_timer_seconds = 0
+speakText("Sleep timer disabled")
+elseif position == 1 then sleep_timer_seconds = 15 * 60
+elseif position == 2 then sleep_timer_seconds = 30 * 60
+elseif position == 3 then sleep_timer_seconds = 45 * 60
+elseif position == 4 then sleep_timer_seconds = 60 * 60
+elseif position == 5 then sleep_timer_seconds = 120 * 60
+end
+if position > 0 then
+speakText("Sleep timer set for " .. options[position + 1])
+end
+if player_timer_tv then
+player_timer_tv.setText(formatTimerText(sleep_timer_seconds))
+end
+timerDlg.dismiss()
+end
+})
+timerDlg.show()
+end
+local function showPlayerDialog()
+play_queue = station_list
+local playerLayout = {
+LinearLayout,
+orientation = "vertical",
+layout_width = "fill",
+layout_height = "wrap_content",
+padding = "16dp",
+{TextView,
+id = "tv_status",
+text = "Status: Loading...",
+textSize = "16sp",
+layout_width = "fill",
+layout_height = "wrap_content",
+layout_marginBottom = "10dp",
+},
+{TextView,
+id = "tv_timer_status",
+text = formatTimerText(sleep_timer_seconds),
+textSize = "14sp",
+textColor = "#FF0000",
+layout_width = "fill",
+layout_height = "wrap_content",
+layout_marginBottom = "20dp",
+},
+{LinearLayout,
+orientation = "horizontal",
+layout_width = "fill",
+layout_height = "wrap_content",
+gravity = "center",
+{Button, text = "Previous", onClick = function() if current_station_index > 1 then playStation(current_station_index - 1) end end},
+{Button, id = "btn_toggle", text = "Pause", onClick = function()
+if player then
+if player.isPlaying() then
+player.pause()
+btn_play_pause.setText("Play")
+updatePlayerStatus("Status: Paused")
+else
+player.start()
+btn_play_pause.setText("Pause")
+updatePlayerStatus("Status: Playing")
+end
+end
+end},
+{Button, text = "Next", onClick = function() if current_station_index < #play_queue then playStation(current_station_index + 1) end end}
+},
+{LinearLayout,
+orientation = "horizontal",
+layout_width = "fill",
+layout_height = "wrap_content",
+layout_marginTop = "10dp",
+{Button, text = "Timer", layout_weight = 1, onClick = function() showTimerDialog() end},
+{Button, text = "Close", layout_weight = 1, onClick = function() playerDlg.dismiss() end}
+}
+}
+playerDlg = LuaDialog(this)
+playerDlg.setView(loadlayout(playerLayout))
+playerDlg.setTitle("Radio Player")
+player_status_tv = tv_status
+player_timer_tv = tv_timer_status
+btn_play_pause = btn_toggle
+playerDlg.setOnDismissListener(DialogInterface.OnDismissListener{
+onDismiss = function(dialog)
+player_timer_tv = nil
+player_status_tv = nil
+btn_play_pause = nil
+play_queue = {}
+releasePlayer()
+end
+})
+playerDlg.show()
+playStation(current_station_index)
+end
+function showThinhDialog()
+loadFavorites()
+loadHistory()
+loadManual()
+local refreshShared
+local searchHandler, searchRunnable = Handler(), nil
+selected_country_code = prefs.getString("country_code", "ALL")
+selected_country_name = prefs.getString("country_name", "All")
+local adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1)
+local view_mode_items = {"All Radio Stations", "Favorite Radios", "Listening History", "Add Manual Radio", "Community Stations"}
+local sort_mode_items = {}
+for i=1, #sort_options do table.insert(sort_mode_items, sort_options[i].name) end
+local adapter_view_mode = ArrayAdapter(this, android.R.layout.simple_spinner_item, view_mode_items)
+adapter_view_mode.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+local adapter_sort = ArrayAdapter(this, android.R.layout.simple_spinner_item, sort_mode_items)
+adapter_sort.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+local thinhLayout = {
+LinearLayout,
+orientation = LinearLayout.VERTICAL,
+layout_width = "fill",
+layout_height = "fill",
+{LinearLayout,
+orientation = "horizontal",
+layout_width = "fill",
+layout_height = "wrap_content",
+{Spinner, id = "spin_view", layout_weight = 1, adapter = adapter_view_mode},
+{Spinner, id = "spin_sort", layout_weight = 1, adapter = adapter_sort},
+{Button, id = "btn_country", text = "Country: " .. selected_country_name, layout_weight = 1, onClick = function() showCountryDialog(adapter) end}
+},
+{LinearLayout,
+orientation = "horizontal",
+layout_width = "fill",
+layout_height = "wrap_content",
+layout_marginTop = "5dp",
+{EditText,
+id = "edt_limit",
+hint = "Result limit",
+text = "1000",
+inputType = InputType.TYPE_CLASS_NUMBER,
+layout_width = "wrap_content",
+layout_height = "wrap_content",
+width = "80dp",
+gravity = "center",
+},
+{EditText,
+id = "edt_search",
+hint = "Search...",
+layout_width = "0dp",
+layout_height = "wrap_content",
+layout_weight = 1,
+}
+},
+{LinearLayout,
+id = "ll_context_actions",
+orientation = "horizontal",
+layout_width = "fill",
+layout_height = "wrap_content",
+visibility = "gone",
+{Button,
+id = "btn_clear_history",
+text = "Clear history",
+layout_width = "0dp",
+layout_height = "wrap_content",
+layout_weight = 1,
+visibility = "gone",
+onClick = function()
+history_list = {}
+saveHistory()
+speakText("Cleared all listening history")
+reloadData(adapter, edt_search.getText().toString())
+end},
+{Button,
+id = "btn_add_manual",
+text = "Add station",
+layout_width = "0dp",
+layout_height = "wrap_content",
+layout_weight = 1,
+visibility = "gone",
+onClick = function() showAddManualDialog(adapter) end},
+{Button,
+id = "btn_clear_manual",
+text = "Clear all",
+layout_width = "0dp",
+layout_height = "wrap_content",
+layout_weight = 1,
+visibility = "gone",
+onClick = function()
+local removed_urls = {}
+for i, v in ipairs(manual_list) do removed_urls[v.url] = true end
+manual_list = {}
+saveManual()
+local history_changed = false
+for i = #history_list, 1, -1 do
+if removed_urls[history_list[i].url] then
+table.remove(history_list, i)
+history_changed = true
+end
+end
+if history_changed then saveHistory() end
+speakText("Cleared all manual stations")
+reloadData(adapter, edt_search.getText().toString())
+end},
+{Button, id = "btn_refresh_shared", text = "Refresh shared list",
+layout_width = "0dp", layout_height = "wrap_content", layout_weight = 1, visibility = "gone",
+onClick = function() if refreshShared then refreshShared(true) end end},
+{Button, id = "btn_submit_shared", text = "Suggest a station",
+layout_width = "0dp", layout_height = "wrap_content", layout_weight = 1, visibility = "gone",
+onClick = function() openRadioPage(RADIO_PAGE and (RADIO_PAGE .. "/issues/new?title=Station%20suggestion&body=Station%20name%3A%20%0ALive%20stream%20URL%3A%20%0AOptional%20country%20code%3A%20")) end}
+},
+{TextView,
+id = "tv_loading",
+text = "Initializing...",
+textSize = "15sp",
+gravity = "center",
+layout_width = "fill",
+layout_height = "0dp",
+layout_weight = 1,
+visibility = "gone",
+},
+{ListView,
+id = "lv_stations",
+layout_width = "fill",
+layout_height = "0dp",
+layout_weight = 1,
+adapter = adapter,
+},
+{LinearLayout,
+orientation = "horizontal",
+layout_width = "fill",
+layout_height = "wrap_content",
+{Button,
+text = "Join Telegram channel",
+layout_width = "0dp",
+layout_height = "wrap_content",
+layout_weight = 1,
+onClick = function()
+local intent = Intent(Intent.ACTION_VIEW, Uri.parse("tg://resolve?domain=accessiblevisionresources"))service.startActivity(intent)
+thinhdlg.dismiss()
+end},
+{Button, text = "Check updates", layout_width = "0dp", layout_height = "wrap_content", layout_weight = 1,
+onClick = function() checkRadioUpdate(true) end},
+{Button,
+text = "Close",
+layout_width = "0dp",
+layout_height = "wrap_content",
+layout_weight = 1,
+onClick = function()
+thinhdlg.dismiss()
+end}
+}
+}
+thinhdlg = LuaDialog(this)
+thinhdlg.setView(loadlayout(thinhLayout))
+thinhdlg.setTitle("Online Radio Player " .. RADIO_VERSION)
+spin_view.setSelection(prefs.getInt("view_mode", 0))
+spin_sort.setSelection(prefs.getInt("sort_mode", 3))
+spin_view.setOnItemSelectedListener(AdapterView.OnItemSelectedListener{
+onItemSelected = function(parent, view, position, id)
+editor.putInt("view_mode", position).apply()
+reloadData(adapter, edt_search.getText().toString())
+end
+})
+spin_sort.setOnItemSelectedListener(AdapterView.OnItemSelectedListener{
+onItemSelected = function(parent, view, position, id)
+editor.putInt("sort_mode", position).apply()
+reloadData(adapter, edt_search.getText().toString())
+end
+})
+lv_stations.setOnItemClickListener(AdapterView.OnItemClickListener{
+onItemClick = function(parent, view, position, id)
+current_station_index = position + 1
+showPlayerDialog()
+end
+})
+lv_stations.setOnItemLongClickListener(AdapterView.OnItemLongClickListener{
+onItemLongClick = function(parent, view, position, id)
+local item_idx = position + 1
+local station = station_list[item_idx]
+if not station then return false end
+local view_mode = spin_view.getSelectedItemPosition()
+if view_mode == 2 then -- History mode
+for i, v in ipairs(history_list) do
+if v.url == station.url then
+table.remove(history_list, i)
+break
+end
+end
+saveHistory()
+Toast.makeText(this, "Removed from history", Toast.LENGTH_SHORT).show()
+speakText("Removed " .. station.name .. " from history")
+reloadData(adapter, edt_search.getText().toString())
+elseif view_mode == 3 then -- Manual mode
+for i, v in ipairs(manual_list) do
+if v.url == station.url then
+table.remove(manual_list, i)
+break
+end
+end
+saveManual()
+local history_changed = false
+for i = #history_list, 1, -1 do
+if history_list[i].url == station.url then
+table.remove(history_list, i)
+history_changed = true
+end
+end
+if history_changed then saveHistory() end
+Toast.makeText(this, "Removed from manual list", Toast.LENGTH_SHORT).show()
+speakText("Removed manual station " .. station.name)
+reloadData(adapter, edt_search.getText().toString())
+else -- Favorites or All mode
+local f_idx = isFavorite(station.url)
+if f_idx then
+table.remove(favorites_list, f_idx)
+Toast.makeText(this, "Removed from favorites", Toast.LENGTH_SHORT).show()
+speakText("Removed " .. station.name .. " from favorites")
+else
+table.insert(favorites_list, station)
+Toast.makeText(this, "Added to favorites", Toast.LENGTH_SHORT).show()
+speakText("Added " .. station.name .. " to favorites")
+end
+saveFavorites()
+if view_mode == 1 then
+reloadData(adapter, edt_search.getText().toString())
+end
+end
+return true
+end
+})
+thinhdlg.setOnDismissListener(DialogInterface.OnDismissListener{
+onDismiss = function(dialog)
+  radioDialogOpen = false
+  if searchRunnable then searchHandler.removeCallbacks(searchRunnable) end
+  if communityTick then radioHandler.removeCallbacks(communityTick) end
+  if updateTick then radioHandler.removeCallbacks(updateTick) end
+  if updateDialog then updateDialog.dismiss() end
+  if sleepTimerRunnable then sleepTimerHandler.removeCallbacks(sleepTimerRunnable) end
+  releasePlayer()
+end
+})
+radioDialogOpen = true
+thinhdlg.show()
+refreshShared = startCommunity{adapter = adapter}
+if spin_view.getSelectedItemPosition() ~= 0 then reloadData(adapter, edt_search.getText().toString()) end
+if RADIO_ROOT then
+  updateTick = Runnable{run = function() checkRadioUpdate(false) end}
+  radioHandler.postDelayed(updateTick, 3000)
+end
+local function onInputChanged()
+if searchRunnable ~= nil then searchHandler.removeCallbacks(searchRunnable) end
+local query = edt_search.getText().toString()
+searchRunnable = Runnable{
+run = function()
+reloadData(adapter, query)
+end
+}
+searchHandler.postDelayed(searchRunnable, 1000)
+end
+edt_search.addTextChangedListener(TextWatcher{onTextChanged = onInputChanged})
+edt_limit.addTextChangedListener(TextWatcher{onTextChanged = onInputChanged})
+findFastestServerAndStart(adapter)
+end
+sleepTimerRunnable = Runnable{
+run = function()
+if sleep_timer_seconds > 0 then
+sleep_timer_seconds = sleep_timer_seconds - 1
+if player_timer_tv then
+player_timer_tv.setText(formatTimerText(sleep_timer_seconds))
+end
+if sleep_timer_seconds == 0 then
+releasePlayer()
+if playerDlg and playerDlg.isShowing() then
+playerDlg.dismiss()
+end
+if thinhdlg and thinhdlg.isShowing() then
+thinhdlg.dismiss()
+end
+speakText("Sleep timer reached, automatically turning off Radio")
+end
+end
+if radioDialogOpen then sleepTimerHandler.postDelayed(sleepTimerRunnable, 1000) end
+end
+}
+sleepTimerHandler.postDelayed(sleepTimerRunnable, 1000)
+showThinhDialog()
