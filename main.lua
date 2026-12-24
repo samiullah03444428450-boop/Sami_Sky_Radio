@@ -1,10 +1,9 @@
 -- Online Radio Player
-local RADIO_VERSION = "1.3.2"
--- The broken 1.3 build already used 1.3.1 as its internal update counter.
-local RELEASE_VERSION = "1.3.1"
-local DEFAULT_PAGE_SIZE = 500
-local MAX_PAGE_SIZE = 500
-local STATIONS_PER_SCREENFUL = 50
+local RADIO_VERSION = "1.4.0"
+-- Keep the three-part updater counter for older installed versions.
+local RELEASE_VERSION = "1.4"
+local STATIONS_PER_PAGE = 100
+local STATION_BATCH_SIZE = 50
 require "import"
 import "android.widget.*"
 import "android.view.*"
@@ -20,7 +19,6 @@ import "android.text.TextWatcher"
 import "android.content.DialogInterface"
 import "android.widget.AdapterView"
 import "java.net.URLEncoder"
-import "android.text.InputType"
 import "java.util.HashMap"
 local cjson = require "cjson"
 local prefs = this.getSharedPreferences("RadioAppPrefs", 0)
@@ -691,11 +689,6 @@ local function checkRadioUpdate(manual)
   end)
 end
 
-local function getLimitValue()
-local val = edt_limit.getText().toString()
-local count = tonumber(val) or DEFAULT_PAGE_SIZE
-return math.max(1, math.min(MAX_PAGE_SIZE, math.floor(count)))
-end
 local function showAddManualDialog(adapter)
 local addLayout = {
 LinearLayout,
@@ -754,7 +747,7 @@ addDlg.setView(loadlayout(addLayout))
 addDlg.setTitle("Add Manual Radio")
 addDlg.show()
 end
-local browsePage, browseKey, browseHasMore, browseIncomplete = 0, "", false, false
+local browsePage, browseKey = 0, ""
 local currentCategory = ""
 local defaultCategories = {"classical", "country", "dance", "jazz", "news", "pop", "religious", "rock", "sports", "talk"}
 local liveCategories
@@ -947,12 +940,10 @@ local view_mode = spin_view.getSelectedItemPosition()
 local sort_idx = spin_sort.getSelectedItemPosition() + 1
 local sort_param = sort_options[sort_idx].param
 local cty_code = selected_country_code
-local limit_val = getLimitValue()
-local identity = table.concat({view_mode, sort_idx, cty_code, currentCategory, query, limit_val}, "\0")
+local identity = table.concat({view_mode, sort_idx, cty_code, currentCategory, query}, "\0")
 if identity ~= browseKey or (browseSession and (browseSession.catalogue ~= community.stations or browseSession.api ~= active_api)) then
   browseKey, browsePage, browseSession = identity, 0, nil
 end
-browseHasMore, browseIncomplete = false, false
 local browsable = view_mode == 0
 btn_category.setVisibility(browsable and View.VISIBLE or View.GONE)
 btn_country.setVisibility(browsable and View.VISIBLE or View.GONE)
@@ -1012,46 +1003,37 @@ if not session or session.identity ~= identity then
   session = newBrowseSession(identity, query, cty_code, currentCategory, sort_idx)
   browseSession = session
 end
--- Separate the requested page size from the number of rows exposed to Jieshuo.
--- Page boundaries still honor the requested size; larger pages have short parts.
-local partsPerPage = math.ceil(limit_val / STATIONS_PER_SCREENFUL)
-local function bounds(partIndex)
-  local page = math.floor(partIndex / partsPerPage)
-  local part = partIndex % partsPerPage
-  local start = page * limit_val + part * STATIONS_PER_SCREENFUL + 1
-  return start, math.min(start + STATIONS_PER_SCREENFUL - 1, (page + 1) * limit_val)
+-- Fetch small batches, but publish the whole 100-station page with one adapter notification.
+-- A single station of lookahead tells us whether the next page really exists.
+local function bounds(page)
+  return page * STATIONS_PER_PAGE + 1, (page + 1) * STATIONS_PER_PAGE
 end
 local pageStart, pageEnd = bounds(browsePage)
 local target = pageEnd + 1
-local function display()
+local function display(incomplete)
   if session.done and pageStart > #session.combined and browsePage > 0 then
-    local last = math.max(0, #session.combined - 1)
-    browsePage = math.floor(last / limit_val) * partsPerPage + math.floor((last % limit_val) / STATIONS_PER_SCREENFUL)
+    browsePage = math.floor(math.max(0, #session.combined - 1) / STATIONS_PER_PAGE)
     pageStart, pageEnd = bounds(browsePage)
   end
   local result, navigation = {}, {}
   for i = pageStart, math.min(pageEnd, #session.combined) do result[#result + 1] = session.combined[i] end
-  browseHasMore = #session.combined > pageEnd
-  local part = browsePage % partsPerPage
-  if browsePage > 0 then navigation[#navigation + 1] = {part > 0 and "Previous part" or "Previous page", -1} end
-  if browseIncomplete then
+  if browsePage > 0 then navigation[#navigation + 1] = {"Previous page", -1} end
+  if #session.combined > pageEnd then
+    navigation[#navigation + 1] = {"Next page", 1}
+  elseif incomplete then
     navigation[#navigation + 1] = {"Continue loading", 0}
-  elseif browseHasMore then
-    local nextLabel = part + 1 < partsPerPage and "Next part" or "Next page"
-    navigation[#navigation + 1] = {nextLabel, 1}
   end
   if #result == 0 then
     renderList({}, adapter, nil, navigation)
     local msg = "No matching stations."
-    if browseIncomplete then msg = "Still scanning for unique stations. Choose Continue loading."
+    if incomplete then msg = "Still scanning for unique stations. Choose Continue loading."
     elseif not is_init_done then msg = "Connecting to Radio Browser..."
     elseif session.offline then msg = "Radio Browser unavailable. No matching saved shared stations."
     elseif community.busy or community.state == "never" then msg = "Checking shared stations..." end
     toggleLoadingState(true, msg, #navigation > 0)
   else
     toggleLoadingState(false)
-    local msg = "Page " .. (math.floor(browsePage / partsPerPage) + 1)
-    if partsPerPage > 1 then msg = msg .. ", part " .. (part + 1) end
+    local msg = "Page " .. (browsePage + 1)
     msg = msg .. ", " .. #result .. " stations"
     if session.offline then msg = msg .. ". Radio Browser unavailable." end
     renderList(result, adapter, not quiet and msg or nil, navigation)
@@ -1059,7 +1041,7 @@ local function display()
     session.displayedPage = browsePage
   end
 end
-local maxBatches, batchSize = 12, STATIONS_PER_SCREENFUL
+local maxBatches, batchSize = 12, STATION_BATCH_SIZE
 local function loadMore()
   if not radioDialogOpen or epoch ~= radioRequestEpoch then return end
   while #session.combined < target do
@@ -1097,8 +1079,7 @@ local function loadMore()
   end
   if maxBatches <= 0 then
     -- Leave the cursor on this page if these batches were mostly duplicates.
-    browseIncomplete = true
-    display()
+    display(true)
     return
   end
   maxBatches = maxBatches - 1
@@ -1397,28 +1378,12 @@ layout_height = "wrap_content",
 {Button, id = "btn_category", text = "All categories", layout_width = "fill", layout_height = "wrap_content",
 onClick = function() showCategoryDialog(adapter) end
 },
-{LinearLayout,
-orientation = "horizontal",
-layout_width = "fill",
-layout_height = "wrap_content",
-layout_marginTop = "5dp",
-{EditText,
-id = "edt_limit",
-hint = "Page size",
-text = tostring(DEFAULT_PAGE_SIZE),
-inputType = InputType.TYPE_CLASS_NUMBER,
-layout_width = "wrap_content",
-layout_height = "wrap_content",
-width = "80dp",
-gravity = "center",
-},
 {EditText,
 id = "edt_search",
 hint = "Search...",
-layout_width = "0dp",
+layout_width = "fill",
 layout_height = "wrap_content",
-layout_weight = 1,
-}
+layout_marginTop = "5dp",
 },
 {LinearLayout,
 id = "ll_context_actions",
@@ -1634,7 +1599,6 @@ end
 searchHandler.postDelayed(searchRunnable, 1000)
 end
 edt_search.addTextChangedListener(TextWatcher{onTextChanged = onInputChanged})
-edt_limit.addTextChangedListener(TextWatcher{onTextChanged = onInputChanged})
 findFastestServerAndStart(adapter)
 end
 sleepTimerRunnable = Runnable{
