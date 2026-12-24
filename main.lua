@@ -1,5 +1,5 @@
 -- Online Radio Player
-local RADIO_VERSION = "1.2.0"
+local RADIO_VERSION = "1.2.1"
 require "import"
 import "android.widget.*"
 import "android.view.*"
@@ -8,6 +8,9 @@ import "android.net.Uri"
 import "android.media.MediaPlayer"
 import "java.util.Locale"
 import "android.os.Handler"
+import "android.os.Looper"
+import "android.app.AlertDialog"
+import "android.view.WindowManager"
 import "java.lang.Runnable"
 import "android.text.TextWatcher"
 import "android.content.DialogInterface"
@@ -307,9 +310,27 @@ if service and service.speak then
 service.speak(text)
 end
 end
+local NAI_SUBAH_NAME = "Nai Subah Web Radio"
+local NAI_SUBAH_SEARCH = "Nayi Subah Web Radio, Nayee Subah Web Radio, نئی صبح ویب ریڈیو"
+local function isNaiSubahStream(url)
+  if type(url) ~= "string" then return false end
+  local host, path = url:match("^https?://([^/?#]+)([^?#]*)")
+  return host ~= nil and host:lower():gsub(":%d+$", "") == "nsradio.jvsn.net" and
+    path == "/radio/8000/radio.mp3"
+end
+local function canonicalStationName(name, url)
+  return isNaiSubahStream(url) and NAI_SUBAH_NAME or name
+end
+local function matchesSavedStation(station, query)
+  if query == "" then return true end
+  local text = station.name
+  if isNaiSubahStream(station.url) then text = text .. " " .. NAI_SUBAH_SEARCH end
+  return text:lower():find(query:lower(), 1, true) ~= nil
+end
 local function loadFavorites()
 local fav_json = prefs.getString("favorites", "[]")
 favorites_list = cjson.decode(fav_json)
+for _, station in ipairs(favorites_list) do station.name = canonicalStationName(station.name, station.url) end
 end
 local function saveFavorites()
 editor.putString("favorites", cjson.encode(favorites_list))
@@ -324,6 +345,7 @@ end
 local function loadHistory()
 local hist_json = prefs.getString("history", "[]")
 history_list = cjson.decode(hist_json)
+for _, station in ipairs(history_list) do station.name = canonicalStationName(station.name, station.url) end
 end
 local function saveHistory()
 editor.putString("history", cjson.encode(history_list))
@@ -391,6 +413,7 @@ local community = {stations = {}, state = "never", busy = false}
 local radioDialogOpen = false
 local radioHandler = Handler()
 local communityTick, updateTick, updateDialog, updateBusy
+local updateHandler = Handler(Looper.getMainLooper())
 local runningScript = debug and debug.getinfo and debug.getinfo(1, "S").source or ""
 local function trim(s)
   return (s:match("^%s*(.-)%s*$"))
@@ -436,7 +459,7 @@ local function decodeCommunity(body)
     if not seen[url] then
       local code = type(row.countrycode) == "string" and row.countrycode:upper() or ""
       if not code:match("^[A-Z][A-Z]$") then code = "" end
-      stations[#stations + 1] = {name = name, url = url, countrycode = code,
+      stations[#stations + 1] = {name = canonicalStationName(name, url), url = url, countrycode = code,
         tags = type(row.tags) == "string" and row.tags:sub(1, 600) or "",
         aliases = type(row.aliases) == "string" and row.aliases:sub(1, 300) or ""}
       seen[url] = true
@@ -540,6 +563,48 @@ local function installRadioUpdate(body, expectedVersion, source)
   end
   return true
 end
+-- Follow the Roman Urdu Typer's accessibility overlay and restart flow, while
+-- retaining this plugin's version validation, backup, and atomic install.
+local function showRadioUpdateDialog(builder, track)
+  local dialog = builder.create()
+  local window = dialog.getWindow()
+  if service and window then window.setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY) end
+  if track then
+    updateDialog = dialog
+    dialog.setOnDismissListener(DialogInterface.OnDismissListener{onDismiss = function()
+      if updateDialog == dialog then updateDialog = nil end
+    end})
+  end
+  dialog.show()
+  return dialog
+end
+local function updateGet(url, timeout, callback)
+  local done = false
+  local function finish(code, body)
+    if done then return end
+    done = true
+    callback(code, body)
+  end
+  local alarm = Runnable{run = function() finish(-1) end}
+  updateHandler.postDelayed(alarm, timeout)
+  local function receive(code, body)
+    updateHandler.post(Runnable{run = function()
+      updateHandler.removeCallbacks(alarm)
+      finish(code, body)
+    end})
+  end
+  if not pcall(Http.get, url, receive) then receive(-1) end
+end
+local function releaseNotes(version, code, body)
+  if code == 200 and type(body) == "string" and #body <= 256 * 1024 then
+    local ok, release = pcall(cjson.decode, body)
+    if ok and type(release) == "table" and release.tag_name == "v" .. version and type(release.body) == "string" then
+      local text = trim(release.body:gsub("%c", function(c) return (c == "\n" or c == "\t") and c or "" end))
+      if #text > 0 and #text <= 1500 then return text end
+    end
+  end
+  return "Release notes are unavailable right now."
+end
 local function checkRadioUpdate(manual)
   if not RADIO_ROOT then
     if manual then radioToast("The radio update channel is not published yet.") end
@@ -547,50 +612,64 @@ local function checkRadioUpdate(manual)
   end
   if not radioDialogOpen or updateDialog or updateBusy then return end
   updateBusy = true
-  local function checked(code, body)
-    updateBusy = false
-    if not radioDialogOpen then return end
+  updateGet(RADIO_ROOT .. "version.txt", 8000, function(code, body)
+    if not radioDialogOpen then updateBusy = false; return end
     local parts, online = versionParts(body)
     if code ~= 200 or not parts then
+      updateBusy = false
       if manual then radioToast("Could not check for plugin updates.") end
       return
     end
     if not isNewVersion(online, RADIO_VERSION) then
+      updateBusy = false
       if manual then radioToast("You're on the latest available version (" .. RADIO_VERSION .. ").") end
       return
     end
-    local function fetchUpdate()
-      if updateBusy then return end
+    local function fetchUpdate(dialog)
+      if updateBusy or not radioDialogOpen then return end
       updateBusy = true
-      local function downloaded(responseCode, sourceText)
+      dialog.dismiss()
+      local builder = AlertDialog.Builder(service or activity or this)
+      builder.setTitle("Updating...")
+      builder.setCancelable(false)
+      local progress = showRadioUpdateDialog(builder, true)
+      updateGet(RADIO_ROOT .. "main.lua", 20000, function(responseCode, sourceText)
         updateBusy = false
         if not radioDialogOpen then return end
         local ok, installed = false, false
         if responseCode == 200 then ok, installed = pcall(installRadioUpdate, sourceText, online, runningScript) end
+        progress.dismiss()
         if ok and installed then
-          radioToast("Updated to " .. online .. ". Close and reopen the plugin to use it.")
+          if thinhdlg then thinhdlg.dismiss() end
+          updateHandler.postDelayed(Runnable{run = function()
+            local success = AlertDialog.Builder(service or activity or this)
+            success.setTitle("Update successful, restart to continue")
+            success.setPositiveButton("OK", nil)
+            showRadioUpdateDialog(success, false)
+          end}, 500)
         else
-          radioToast("Couldn't install in place. Your plugin was kept. Use Downloads to import the .ppk.")
+          local failed = AlertDialog.Builder(service or activity or this)
+          failed.setTitle("Update failed")
+          failed.setMessage("Your current plugin was kept. Try Check updates again, or import the .ppk from Downloads.")
+          failed.setPositiveButton("OK", nil)
+          failed.setNeutralButton("Downloads", {onClick = function() openRadioPage(RADIO_PAGE .. "/releases") end})
+          showRadioUpdateDialog(failed, true)
         end
-      end
-      if not pcall(Http.get, RADIO_ROOT .. "main.lua", downloaded) then downloaded(-1) end
+      end)
     end
-    local d = LuaDialog(this)
-    updateDialog = d
-    d.setTitle("Update Available")
-    d.setView(loadlayout{LinearLayout, orientation = "vertical", padding = "16dp",
-      {TextView, text = "Online Radio Player " .. online .. " is available. Installed: " .. RADIO_VERSION .. ".",
-        layout_width = "fill", layout_height = "wrap_content"},
-      {Button, text = "Update", onClick = function() d.dismiss(); fetchUpdate() end,
-        layout_width = "fill", layout_height = "wrap_content"},
-      {Button, text = "Downloads", onClick = function() d.dismiss(); openRadioPage(RADIO_PAGE .. "/releases") end,
-        layout_width = "fill", layout_height = "wrap_content"},
-      {Button, text = "Later", onClick = function() d.dismiss() end,
-        layout_width = "fill", layout_height = "wrap_content"}})
-    d.setOnDismissListener(DialogInterface.OnDismissListener{onDismiss = function() updateDialog = nil end})
-    d.show()
-  end
-  if not pcall(Http.get, RADIO_ROOT .. "version.txt", checked) then checked(-1) end
+    local notesUrl = "https://api.github.com/repos/" .. RADIO_REPO .. "/releases/tags/v" .. online
+    updateGet(notesUrl, 3000, function(notesCode, notesBody)
+      updateBusy = false
+      if not radioDialogOpen then return end
+      local builder = AlertDialog.Builder(service or activity or this)
+      builder.setTitle("Update available")
+      builder.setMessage("Online Radio Player " .. online .. " is available. Installed: " .. RADIO_VERSION ..
+        ".\n\nWhat's new\n" .. releaseNotes(online, notesCode, notesBody))
+      builder.setNegativeButton("Later", nil)
+      builder.setPositiveButton("Update now", {onClick = fetchUpdate})
+      showRadioUpdateDialog(builder, true)
+    end)
+  end)
 end
 
 local function getLimitValue()
@@ -710,7 +789,7 @@ local function newBrowseSession(identity, query, country, category, sort)
   local needle = query:lower()
   for _, station in ipairs(community.stations) do
     local haystack = (station.name .. " " .. station.countrycode .. " " ..
-      station.tags .. " " .. station.aliases):lower()
+      station.tags .. " " .. station.aliases .. (isNaiSubahStream(station.url) and (" " .. NAI_SUBAH_SEARCH) or "")):lower()
     if (country == "ALL" or station.countrycode == country) and hasCategory(station.tags, category) and
        (needle == "" or haystack:find(needle, 1, true)) then
       local keys = {}
@@ -742,12 +821,14 @@ local function acceptLiveRows(session, rows)
         local keys = {}
         appendKey(keys, "url:", resolved)
         appendKey(keys, "url:", raw)
-        appendKey(keys, "station:", nameCountryKey(row.name, row.countrycode))
+        local url = trim(resolved and row.url_resolved or row.url)
+        local name = canonicalStationName(row.name, url)
+        appendKey(keys, "station:", nameCountryKey(name, row.countrycode))
         if type(row.stationuuid) == "string" and row.stationuuid ~= "" then
           appendKey(keys, "id:", row.stationuuid)
         end
         if reserveKeys(session.seen, keys) then
-          session.live[#session.live+1] = {name = row.name, url = trim(resolved and row.url_resolved or row.url)}
+          session.live[#session.live+1] = {name = name, url = url}
         end
       end
     end
@@ -888,7 +969,7 @@ end
 if view_mode == 1 then -- Favorites
 local filtered = {}
 for i, v in ipairs(favorites_list) do
-if query == "" or string.find(string.lower(v.name), string.lower(query), 1, true) then
+if matchesSavedStation(v, query) then
 table.insert(filtered, v)
 end
 end
@@ -898,7 +979,7 @@ return
 elseif view_mode == 2 then -- History
 local filtered = {}
 for i, v in ipairs(history_list) do
-if query == "" or string.find(string.lower(v.name), string.lower(query), 1, true) then
+if matchesSavedStation(v, query) then
 table.insert(filtered, v)
 end
 end
