@@ -1,5 +1,5 @@
 -- Online Radio Player
-local RADIO_VERSION = "1.0.0"
+local RADIO_VERSION = "1.1.0"
 require "import"
 import "android.widget.*"
 import "android.view.*"
@@ -437,7 +437,8 @@ local function decodeCommunity(body)
     if not seen[url] then
       local code = type(row.countrycode) == "string" and row.countrycode:upper() or ""
       if not code:match("^[A-Z][A-Z]$") then code = "" end
-      stations[#stations + 1] = {name = name, url = url, countrycode = code}
+      stations[#stations + 1] = {name = name, url = url, countrycode = code,
+        tags = type(row.tags) == "string" and row.tags:sub(1, 600) or ""}
       seen[url] = true
     end
   end
@@ -469,8 +470,9 @@ local function startCommunity(options)
         community.state = "offline"
       end
       if not radioDialogOpen then return end
-      if spin_view.getSelectedItemPosition() == COMMUNITY_MODE and
-         (community.saved ~= priorBody or community.state ~= priorState) then
+      local mode = spin_view.getSelectedItemPosition()
+      if (mode == COMMUNITY_MODE and (community.saved ~= priorBody or community.state ~= priorState)) or
+         (mode == 0 and community.saved ~= priorBody) then
         reloadData(options.adapter, edt_search.getText().toString(), true)
       end
       if notify then
@@ -593,10 +595,8 @@ end
 
 local function getLimitValue()
 local val = edt_limit.getText().toString()
-if val == nil or val == "" then return "1000" end
-local num = tonumber(val)
-if not num or num <= 0 then return "1000" end
-return tostring(math.floor(num))
+local count = tonumber(val) or 100
+return math.max(1, math.min(200, math.floor(count)))
 end
 local function showAddManualDialog(adapter)
 local addLayout = {
@@ -656,6 +656,135 @@ addDlg.setView(loadlayout(addLayout))
 addDlg.setTitle("Add Manual Radio")
 addDlg.show()
 end
+local browsePage, browseKey, browseHasMore = 0, "", false
+local currentCategory = ""
+local defaultCategories = {"classical", "country", "dance", "jazz", "news", "pop", "religious", "rock", "sports", "talk"}
+local liveCategories
+local function tagsOf(value)
+  local tags, seen = {}, {}
+  if type(value) ~= "string" then return tags end
+  for item in value:gmatch("[^,]+") do
+    local tag = trim(item):lower()
+    if tag ~= "" and #tag <= 80 and not tag:find("%c") and tag ~= "n/a" and not seen[tag] then
+      tags[#tags+1] = tag
+      seen[tag] = true
+    end
+  end
+  return tags
+end
+local function hasCategory(tags, category)
+  if category == "" then return true end
+  for _, tag in ipairs(tagsOf(tags)) do if tag == category then return true end end
+  return false
+end
+local function streamKey(url)
+  if type(url) ~= "string" then return nil end
+  local scheme, authority, suffix = trim(url):match("^(https?)://([^/?#]+)(.*)$")
+  if not scheme then return nil end
+  local host = authority:lower():gsub(":80$", ""):gsub(":443$", "")
+  local path, tail = suffix:match("^([^?#]*)(.*)$")
+  return host .. path:gsub("/+$", "") .. tail:gsub("#.*$", "")
+end
+local function directoryPage(rows)
+  local result, seen, shared = {}, {}, {}
+  for _, station in ipairs(community.stations) do
+    local key = streamKey(station.url)
+    if key then shared[key] = true end
+  end
+  for _, s in ipairs(rows) do
+    if type(s) == "table" then
+      local resolved = streamKey(s.url_resolved)
+      local alternate = streamKey(s.url)
+      local uid = type(s.stationuuid) == "string" and s.stationuuid ~= "" and s.stationuuid or nil
+      local key, stream = resolved or alternate, resolved and s.url_resolved or s.url
+      if key and type(s.name) == "string" and trim(s.name) ~= "" and not seen[key] and
+         not (uid and seen[uid]) and not (alternate and seen[alternate]) and not shared[key] and not (alternate and shared[alternate]) then
+        seen[key] = true
+        if alternate then seen[alternate] = true end
+        if uid then seen[uid] = true end
+        result[#result+1] = {name = s.name, url = stream}
+      end
+    end
+  end
+  return result
+end
+local function showBrowseNav(visible, ready)
+  ll_browse_nav.setVisibility(visible and View.VISIBLE or View.GONE)
+  btn_prev_page.setEnabled(ready and browsePage > 0)
+  btn_next_page.setEnabled(ready and browseHasMore)
+  tv_page.setText("Page " .. (browsePage+1))
+end
+local function showCategoryDialog(adapter)
+  local source = spin_view.getSelectedItemPosition()
+  if source ~= 0 and source ~= COMMUNITY_MODE then return end
+  local tagsAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1)
+  local active, dialog, fields = {}, LuaDialog(this), {}
+  local function fill(query)
+    if not dialog.isShowing() then return end
+    local names, found = {}, {}
+    query = trim(query):lower()
+    local function add(tag)
+      if #tag <= 80 and not found[tag] then names[#names+1] = tag; found[tag] = true end
+    end
+    if source == COMMUNITY_MODE then
+      for _, station in ipairs(community.stations) do
+        for _, tag in ipairs(tagsOf(station.tags)) do add(tag) end
+      end
+    else
+      for _, tag in ipairs(liveCategories or defaultCategories) do add(tag) end
+    end
+    table.sort(names)
+    active = {""}
+    tagsAdapter.clear()
+    tagsAdapter.add("All categories")
+    for _, tag in ipairs(names) do
+      if query == "" or tag:find(query, 1, true) then
+        active[#active+1] = tag
+        tagsAdapter.add(tag)
+      end
+    end
+    tagsAdapter.notifyDataSetChanged()
+  end
+  local function select(category)
+    currentCategory = category
+    btn_category.setText(category == "" and "All categories" or category)
+    dialog.dismiss()
+    reloadData(adapter, edt_search.getText().toString())
+  end
+  dialog.setTitle("Select category")
+  dialog.setView(loadlayout({LinearLayout, orientation = "vertical", padding = "12dp",
+    layout_width = "fill", layout_height = "fill",
+    {EditText, id = "category_query", singleLine = true, hint = "Find a category",
+      layout_width = "fill", layout_height = "wrap_content"},
+    {ListView, id = "category_rows", adapter = tagsAdapter, layout_width = "fill",
+      layout_height = "0dp", layout_weight = 1},
+    {Button, text = "Close", onClick = function() dialog.dismiss() end,
+      layout_width = "fill", layout_height = "wrap_content"}}, fields))
+  dialog.show()
+  fill("")
+  fields.category_query.addTextChangedListener(TextWatcher{onTextChanged = function(text) fill(tostring(text)) end})
+  fields.category_rows.setOnItemClickListener(AdapterView.OnItemClickListener{
+    onItemClick = function(parent, view, position) if active[position+1] then select(active[position+1]) end end})
+  if source == 0 and active_api ~= "" and not liveCategories then
+    Http.get(active_api .. "/tags?order=stationcount&reverse=true&hidebroken=true&limit=250", function(code, content)
+      if code ~= 200 or type(content) ~= "string" or #content > 150000 then return end
+      local ok, list = pcall(cjson.decode, content)
+      if not ok or type(list) ~= "table" then return end
+      local array = {}
+      for _, row in ipairs(list) do
+        if type(row) == "table" and type(row.name) == "string" then
+          local tag = trim(row.name):lower()
+          if tag ~= "" and #tag <= 80 and not tag:find("%c") then array[#array+1] = tag end
+        end
+      end
+      if #array > 0 then
+        liveCategories = array
+        if radioDialogOpen and dialog.isShowing() then fill(fields.category_query.getText().toString()) end
+      end
+    end)
+  end
+end
+
 local radioRequestEpoch = 0
 function reloadData(adapter, query, quiet)
 if not radioDialogOpen then return end
@@ -668,6 +797,14 @@ local sort_idx = spin_sort.getSelectedItemPosition() + 1
 local sort_param = sort_options[sort_idx].param
 local cty_code = selected_country_code
 local limit_val = getLimitValue()
+local identity = table.concat({view_mode, sort_idx, cty_code, currentCategory, query, limit_val}, "\0")
+if identity ~= browseKey then browseKey, browsePage = identity, 0 end
+browseHasMore = false
+local browsable = view_mode == 0 or view_mode == COMMUNITY_MODE
+showBrowseNav(browsable, false)
+btn_category.setVisibility(browsable and View.VISIBLE or View.GONE)
+btn_country.setVisibility(browsable and View.VISIBLE or View.GONE)
+spin_sort.setVisibility(browsable and View.VISIBLE or View.GONE)
 btn_refresh_shared.setVisibility(view_mode == COMMUNITY_MODE and View.VISIBLE or View.GONE)
 btn_submit_shared.setVisibility(view_mode == COMMUNITY_MODE and View.VISIBLE or View.GONE)
 if view_mode == COMMUNITY_MODE then
@@ -692,8 +829,9 @@ if view_mode == COMMUNITY_MODE then
 local result = {}
 local q = query:lower()
 for _, station in ipairs(community.stations) do
-  if (cty_code == "ALL" or station.countrycode == cty_code) and
-     (q == "" or station.name:lower():find(q, 1, true)) then
+  local haystack = (station.name .. " " .. station.countrycode .. " " .. (station.tags or "")):lower()
+  if (cty_code == "ALL" or station.countrycode == cty_code) and hasCategory(station.tags, currentCategory) and
+     (q == "" or haystack:find(q, 1, true)) then
     result[#result + 1] = station
   end
 end
@@ -704,7 +842,16 @@ if sortChoice == 3 or sortChoice == 4 then
     return a.name:lower() > b.name:lower()
   end)
 end
-for i = #result, (tonumber(limit_val) or 1000) + 1, -1 do result[i] = nil end
+local pageResults = {}
+local from = browsePage * limit_val + 1
+if from > #result and browsePage > 0 then
+  browsePage = math.max(0, math.floor((#result - 1) / limit_val))
+  from = browsePage * limit_val + 1
+end
+for i = from, math.min(from + limit_val - 1, #result) do pageResults[#pageResults + 1] = result[i] end
+browseHasMore = from + limit_val <= #result
+showBrowseNav(true, true)
+result = pageResults
 local suffix = community.state == "offline" and " (last saved list)" or ""
 if #result == 0 then
   renderList({}, adapter)
@@ -752,153 +899,38 @@ toggleLoadingState(false)
 renderList(filtered, adapter, "Loaded " .. #filtered .. " manual stations")
 return
 end
-if query ~= "" then
-toggleLoadingState(true, "Advanced searching...")
-local tokens = {}
-for token in string.gmatch(query, "%S+") do
-table.insert(tokens, token)
+toggleLoadingState(true, "Loading online directory...")
+local params = {"limit=" .. (limit_val + 1), "offset=" .. (browsePage * limit_val), sort_param, "hidebroken=true"}
+if cty_code ~= "ALL" then params[#params+1] = "countrycode=" .. cty_code end
+if currentCategory ~= "" then
+  params[#params+1] = "tag=" .. URLEncoder.encode(currentCategory, "UTF-8")
+  params[#params+1] = "tagExact=true"
 end
-if #tokens == 0 then table.insert(tokens, "") end
-local discovery_limit = math.max(tonumber(limit_val) or 1000, 10000)
-local base_params = "limit=" .. discovery_limit .. "&order=votes&reverse=true&hidebroken=true"
-if cty_code ~= "ALL" then
-base_params = base_params .. "&countrycode=" .. cty_code
-end
-local urls = {}
-for i, token in ipairs(tokens) do
-local encoded = URLEncoder.encode(token, "UTF-8")
-table.insert(urls, active_api .. "/stations/search?" .. base_params .. "&name=" .. encoded)
-table.insert(urls, active_api .. "/stations/search?" .. base_params .. "&tag=" .. encoded)
-table.insert(urls, active_api .. "/stations/search?" .. base_params .. "&country=" .. encoded)
-end
-local expected_responses = #urls
-local completed_responses = 0
-local seen_stations = {}
-local any_success = false
-for i, url in ipairs(urls) do
+if trim(query) ~= "" then params[#params+1] = "name=" .. URLEncoder.encode(trim(query), "UTF-8") end
+local url = active_api .. "/stations/search?" .. table.concat(params, "&")
 Http.get(url, function(code, content)
-if not radioDialogOpen or epoch ~= radioRequestEpoch then return end
-completed_responses = completed_responses + 1
-if code == 200 then
-any_success = true
-local success, data = pcall(cjson.decode, content)
-if success and type(data) == "table" then
-for j=1, #data do
-local s = data[j]
-local uid = s.stationuuid
-if uid and uid ~= "" and not seen_stations[uid] then
-seen_stations[uid] = s
-end
-end
-end
-end
-if completed_responses == expected_responses then
-if not any_success then
-toggleLoadingState(true, "Connection error!")
-return
-end
-local filtered = {}
-for uid, s in pairs(seen_stations) do
-local is_match = true
-local haystack = string.lower((s.name or "") .. " " .. (s.countrycode or "") .. " " .. (s.country or "") .. " " .. (s.tags or ""))
-for _, token in ipairs(tokens) do
-if not string.find(haystack, string.lower(token), 1, true) then
-is_match = false
-break
-end
-end
-if is_match then
-table.insert(filtered, s)
-end
-end
-table.sort(filtered, function(a, b)
-local vA = tonumber(a.votes) or 0
-local vB = tonumber(b.votes) or 0
-return vA > vB
+  if not radioDialogOpen or epoch ~= radioRequestEpoch then return end
+  local success, data = false, nil
+  if code == 200 and type(content) == "string" and content:match("^%s*%[") then success, data = pcall(cjson.decode, content) end
+  if not success or type(data) ~= "table" then
+    renderList({}, adapter)
+    showBrowseNav(true, true)
+    toggleLoadingState(true, "Online directory not available. Try again or open GitHub Community Stations.")
+    return
+  end
+  -- Random sort has no stable page boundary, so keep it as a random sample.
+  browseHasMore = #data > limit_val and sort_idx ~= 6
+  for i = #data, limit_val + 1, -1 do data[i] = nil end
+  local result = directoryPage(data)
+  showBrowseNav(true, true)
+  if #result == 0 then
+    renderList({}, adapter)
+    toggleLoadingState(true, #data > 0 and "No unique stations on this page." or "No matching online stations.")
+  else
+    toggleLoadingState(false)
+    renderList(result, adapter, not quiet and ("Page " .. (browsePage + 1) .. ", " .. #result .. " online stations") or nil)
+  end
 end)
-local final_limit = tonumber(limit_val) or 1000
-local result = {}
-for j=1, math.min(#filtered, final_limit) do
-table.insert(result, {name = filtered[j].name, url = filtered[j].url_resolved})
-end
-toggleLoadingState(false)
-if #result == 0 then
-toggleLoadingState(true, "No matching stations found!")
-speakText("No results found")
-else
-renderList(result, adapter, "Found " .. #result .. " results")
-end
-end
-end)
-end
-elseif cty_code ~= "ALL" then
-toggleLoadingState(true, "Loading country data...")
-local params = "limit=" .. limit_val .. "&" .. sort_param .. "&countrycode=" .. cty_code .. "&hidebroken=true"
-local search_url = active_api .. "/stations/bycountrycodeexact/" .. cty_code .. "?" .. params
-Http.get(search_url, function(code, content)
-if not radioDialogOpen or epoch ~= radioRequestEpoch then return end
-if code == 200 then
-local success, data = pcall(cjson.decode, content)
-local result = {}
-if success and type(data) == "table" then
-for i=1, #data do
-table.insert(result, {name = data[i].name, url = data[i].url_resolved})
-end
-end
-toggleLoadingState(false)
-if #result == 0 then
-toggleLoadingState(true, "No stations available!")
-else
-renderList(result, adapter, "Loaded " .. #result .. " stations")
-end
-else
-toggleLoadingState(true, "Connection error!")
-end
-end)
-else
-toggleLoadingState(true, "Loading station list...")
-local global_url = active_api .. "/stations/topvote/1000?hidebroken=true"
-local country_url = active_api .. "/stations/bycountrycodeexact/" .. my_country_code .. "?limit=1000&order=votes&reverse=true&hidebroken=true"
-local completed = 0
-local expected = 2
-local global_data = {}
-local local_data = {}
-local function processMerge()
-local merged = {}
-for i=1, #local_data do table.insert(merged, local_data[i]) end
-for i=1, #global_data do table.insert(merged, global_data[i]) end
-local final_result = {}
-local seen = {}
-for i=1, #merged do
-local s = merged[i]
-local uid = s.stationuuid
-if uid and uid ~= "" and not seen[uid] then
-seen[uid] = true
-table.insert(final_result, {name = s.name, url = s.url_resolved})
-end
-end
-toggleLoadingState(false)
-renderList(final_result, adapter, "Loaded a total of " .. #final_result .. " stations")
-end
-Http.get(global_url, function(code, content)
-if not radioDialogOpen or epoch ~= radioRequestEpoch then return end
-completed = completed + 1
-if code == 200 then
-local success, data = pcall(cjson.decode, content)
-if success and type(data) == "table" then global_data = data end
-end
-if completed == expected then processMerge() end
-end)
-Http.get(country_url, function(code, content)
-if not radioDialogOpen or epoch ~= radioRequestEpoch then return end
-completed = completed + 1
-if code == 200 then
-local success, data = pcall(cjson.decode, content)
-if success and type(data) == "table" then local_data = data end
-end
-if completed == expected then processMerge() end
-end)
-end
 end
 local function showCountryDialog(main_adapter)
 local cty_adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1)
@@ -1166,7 +1198,7 @@ local searchHandler, searchRunnable = Handler(), nil
 selected_country_code = prefs.getString("country_code", "ALL")
 selected_country_name = prefs.getString("country_name", "All")
 local adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1)
-local view_mode_items = {"All Radio Stations", "Favorite Radios", "Listening History", "Add Manual Radio", "Community Stations"}
+local view_mode_items = {"Online Directory", "Favorite Radios", "Listening History", "Add Manual Radio", "GitHub Community Stations"}
 local sort_mode_items = {}
 for i=1, #sort_options do table.insert(sort_mode_items, sort_options[i].name) end
 local adapter_view_mode = ArrayAdapter(this, android.R.layout.simple_spinner_item, view_mode_items)
@@ -1186,6 +1218,9 @@ layout_height = "wrap_content",
 {Spinner, id = "spin_sort", layout_weight = 1, adapter = adapter_sort},
 {Button, id = "btn_country", text = "Country: " .. selected_country_name, layout_weight = 1, onClick = function() showCountryDialog(adapter) end}
 },
+{Button, id = "btn_category", text = "All categories", layout_width = "fill", layout_height = "wrap_content",
+onClick = function() showCategoryDialog(adapter) end
+},
 {LinearLayout,
 orientation = "horizontal",
 layout_width = "fill",
@@ -1193,8 +1228,8 @@ layout_height = "wrap_content",
 layout_marginTop = "5dp",
 {EditText,
 id = "edt_limit",
-hint = "Result limit",
-text = "1000",
+hint = "Page size",
+text = "100",
 inputType = InputType.TYPE_CLASS_NUMBER,
 layout_width = "wrap_content",
 layout_height = "wrap_content",
@@ -1208,6 +1243,14 @@ layout_width = "0dp",
 layout_height = "wrap_content",
 layout_weight = 1,
 }
+},
+{LinearLayout,
+id = "ll_browse_nav", orientation = "horizontal", layout_width = "fill", layout_height = "wrap_content", visibility = "gone",
+{Button, id = "btn_prev_page", text = "Previous page", layout_width = "0dp", layout_height = "wrap_content", layout_weight = 1,
+onClick = function() if browsePage > 0 then browsePage = browsePage - 1; reloadData(adapter, edt_search.getText().toString()) end end},
+{TextView, id = "tv_page", text = "Page 1", gravity = "center", layout_width = "wrap_content", layout_height = "wrap_content"},
+{Button, id = "btn_next_page", text = "Next page", layout_width = "0dp", layout_height = "wrap_content", layout_weight = 1,
+onClick = function() if browseHasMore then browsePage = browsePage + 1; reloadData(adapter, edt_search.getText().toString()) end end}
 },
 {LinearLayout,
 id = "ll_context_actions",
@@ -1316,6 +1359,8 @@ spin_sort.setSelection(prefs.getInt("sort_mode", 3))
 spin_view.setOnItemSelectedListener(AdapterView.OnItemSelectedListener{
 onItemSelected = function(parent, view, position, id)
 editor.putInt("view_mode", position).apply()
+currentCategory = ""
+btn_category.setText("All categories")
 reloadData(adapter, edt_search.getText().toString())
 end
 })

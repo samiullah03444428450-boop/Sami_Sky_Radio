@@ -1,1 +1,3026 @@
-[]
+[
+  {
+    "name": ".Quran",
+    "url": "https://backup.qurango.net/radio/ahmad_khader_altarabulsi",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "abc",
+    "url": "https://fr1.streamhosting.ch/lounge64.aac",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "BNR Horizont",
+    "url": "http://stream.bnr.bg:8011/horizont.aac",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "chain3",
+    "url": "https://webradio.tda.dz/Chaine3_64K.mp3",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "cnn",
+    "url": "https://unlimited2-ar.dps.live/cnn-ar/aac/icecast.audio",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "Dance Wave!",
+    "url": "http://onair.dancewave.online:8080/dance.aac",
+    "countrycode": "AF",
+    "tags": "club dance electronic house trance"
+  },
+  {
+    "name": "djdjdhs",
+    "url": "http://ohmi-design.com:8170/;",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "EXA FM: په انګلیسي او هسپانوي کې پاپ موزیک",
+    "url": "https://27063.live.streamtheworld.com:443/XHPSFMAAC.aac",
+    "countrycode": "AF",
+    "tags": ""
+  },
+  {
+    "name": "gyor+",
+    "url": "https://stream.42netmedia.com:8443/sc_gyor1",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "Joy",
+    "url": "http://stream.joyhits.online:8070/joyhits.mp3",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "name",
+    "url": "https://listen10.myradio24.com/5129",
+    "countrycode": "AF",
+    "tags": "vv"
+  },
+  {
+    "name": "Radio Activa",
+    "url": "https://stream9.mexiserver.com:7014/",
+    "countrycode": "AF",
+    "tags": "international"
+  },
+  {
+    "name": "Radio Lola Love",
+    "url": "https://streaming.radiojat.rs/love.mp3",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "radio mundo",
+    "url": "http://stream.radiomundo.uy:8000/2.mp4",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "Radio Tarana",
+    "url": "http://peridot.streamguys.com:7150/Tarana.aac",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "Radyo Bozcaada",
+    "url": "http://radyobozcaada.canliyayinda.com:4000/stream",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "RMI - Euro Didco",
+    "url": "https://cast1.torontocast.com:1335/stream",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "rrr",
+    "url": "http://media-ice.radiodns.ru/humour.m3u8",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "rrr",
+    "url": "https://20043.live.streamtheworld.com:443/CADENASER.mp3",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "rrr",
+    "url": "https://21633.live.streamtheworld.com:443/CADENASER_ALT1.mp3",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "rrr",
+    "url": "https://22733.live.streamtheworld.com:443/CADENASER_ALT1AAC.aac",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "rrr",
+    "url": "https://25253.live.streamtheworld.com:443/CADENASER.mp3",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "rrr",
+    "url": "https://25443.live.streamtheworld.com:443/CADENASER.mp3",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "rrr",
+    "url": "https://25533.live.streamtheworld.com:443/CADENASER_ALT1.mp3",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "twst",
+    "url": "https://nl1.streamhosting.ch/lounge64.aac",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "Vocaloid",
+    "url": "https://vocaloid.radioca.st/stream",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "Авторадио ВЛ",
+    "url": "http://vladfm.ru:8000/ara",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "Романтика",
+    "url": "http://media-ice.radiodns.ru/romantika.m3u8",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "РУКИ ВВЕРХ",
+    "url": "https://ic6.101.ru:8000/stream/pro/aac/64/163",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "مختصر التفسير",
+    "url": "https://qurango.net/radio/mukhtasartafsir",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "国乐悠扬",
+    "url": "http://stream3.hndt.com/now/8bplFuwp/playlist.m3u8",
+    "countrycode": "AF",
+    "tags": "classical"
+  },
+  {
+    "name": "月南之音",
+    "url": "https://stream.vovmedia.vn/vov5",
+    "countrycode": "AF",
+    "tags": "新闻"
+  },
+  {
+    "name": "OzNow Radio",
+    "url": "https://radio.oznowradio.com.au:8443/oznow",
+    "countrycode": "AU",
+    "tags": "N/A"
+  },
+  {
+    "name": "Qeenatha - MyOomta Radio",
+    "url": "https://streamer.radio.co/s51a438b13/listen",
+    "countrycode": "AU",
+    "tags": "N/A"
+  },
+  {
+    "name": "SYN Media - SYN 90.7",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/3SYN.mp3",
+    "countrycode": "AU",
+    "tags": "N/A"
+  },
+  {
+    "name": "Systrum Sistum - SSR1",
+    "url": "https://systrum.net/SSR1",
+    "countrycode": "AU",
+    "tags": "N/A"
+  },
+  {
+    "name": "Youth Jam Radio Perth",
+    "url": "https://s3.radio.co/s04c274fc8/listen",
+    "countrycode": "AU",
+    "tags": "N/A"
+  },
+  {
+    "name": "澳洲中文电台 - 國語台",
+    "url": "https://s1.voscast.com:10557/stream",
+    "countrycode": "AU",
+    "tags": "N/A"
+  },
+  {
+    "name": "澳洲中文电台 - 粤語台",
+    "url": "https://s1.voscast.com:10443/stream",
+    "countrycode": "AU",
+    "tags": "N/A"
+  },
+  {
+    "name": "Radio Padma 99.2 FM",
+    "url": "http://radiopadmabd.radioca.st:9109/radiopadma",
+    "countrycode": "BD",
+    "tags": "bangla"
+  },
+  {
+    "name": "spinner tg",
+    "url": "https://live.radiospinner.com/tmsphrcbrks-96",
+    "countrycode": "BD",
+    "tags": "electronic"
+  },
+  {
+    "name": "A9 Radio",
+    "url": "https://a9radio1-a9media.radioca.st/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "AIR Agra",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio059/chunklist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "AIR Ahmednagar",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio019/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": "culture,local programming,music,news"
+  },
+  {
+    "name": "AIR Bhawanipatna",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio120/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "AIR bhopal",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio212/chunklist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Air Coimbatore",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio016/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": "classical"
+  },
+  {
+    "name": "AIR Dharawad",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio150/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "AIR FM Rainbow Cuttack 🌈",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio102/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "AIR FM Rainbow Kochi",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio044/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "AIR Gujarati",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio135/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "AIR Indore",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio212/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": "infotainment,music,news,talk"
+  },
+  {
+    "name": "AIR Jaipur",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio192/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "AIR Jalandhar",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio134/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": "inotainment,music,news,talk"
+  },
+  {
+    "name": "Air kadapa",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio052/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": "country"
+  },
+  {
+    "name": "AIR Kozhikode Real FM",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio083/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "AIR Madikeri",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio068/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": "news talk music"
+  },
+  {
+    "name": "AIR Mevad Kandva",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio143/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": "drama,infotainment,music,news"
+  },
+  {
+    "name": "AIR Nagpur",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio070/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": "drama,infotainment,music,news"
+  },
+  {
+    "name": "AIR Nanded",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio072/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Air Odia",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio137/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "AIR Patna",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio087/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": "talk & speech"
+  },
+  {
+    "name": "AIR Pune AM",
+    "url": "http://air.pc.cdn.bitgravity.com/air/live/pbaudio012/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": "marathi,pune,pune am,vividh bharti pune"
+  },
+  {
+    "name": "AIR Pune FM",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio013/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": "classical"
+  },
+  {
+    "name": "AIR Punjabi",
+    "url": "http://air.pc.cdn.bitgravity.com/air/live/pbaudio138/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Air Rajkot",
+    "url": "http://air.pc.cdn.bitgravity.com/air/live/pbaudio155/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "AIR Rourkela",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio215/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "AIR Sasaram",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio075/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": "infotainment,local news,music,news talk"
+  },
+  {
+    "name": "AIR Satara",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio076/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": "drama,infotainment,news,talk"
+  },
+  {
+    "name": "AIR Silchar",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio090/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "AIR Srinagar",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio136/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "AIR Tiruchirappalli AM",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio041/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": "india,tamil,trichy"
+  },
+  {
+    "name": "AIR VBS Ahmedabad",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio037/chunklist.m3u8",
+    "countrycode": "IN",
+    "tags": "bollywood,gujarati,vbs,vividhbharti"
+  },
+  {
+    "name": "Air Warangal",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio154/chunklist.m3u8",
+    "countrycode": "IN",
+    "tags": "classical"
+  },
+  {
+    "name": "air-tiruchirapalli",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio041/chunklist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "airkannur",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio173/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Akashvani Dharamshala 103.4 FM",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio165/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Akashvani Kozhikode",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio082/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "All India Radio - AIR Mysuru",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio177/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": "N/A"
+  },
+  {
+    "name": "All India Radio - AIR Yavatmal",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio109/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": "N/A"
+  },
+  {
+    "name": "All India Radio AIR (AKASHAVANI) 630 AM - THRISSUR",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio036/chunklist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "All India Radio AIR Bilaspur",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio110/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "All India Radio AIR Punjabi",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio138/chunklist.m3u8",
+    "countrycode": "IN",
+    "tags": "india,punjabi"
+  },
+  {
+    "name": "arimugamfm",
+    "url": "https://ovps1.ulcast.com:8010/1",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "aruvi-vanoli",
+    "url": "https://spserver.sscast2u.in/kodaiaruvifm/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "bakthi-malai-radio",
+    "url": "https://bakthiisai-unicast2u.radioca.st/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "bolly hits radio",
+    "url": "http://hoth.alonhosting.com:1100/;",
+    "countrycode": "IN",
+    "tags": "bollywood"
+  },
+  {
+    "name": "Bolly vibes radio",
+    "url": "https://bollyvibes.radioca.st/stream",
+    "countrycode": "IN",
+    "tags": "music"
+  },
+  {
+    "name": "Bollywood  now",
+    "url": "https://nl4.mystreaming.net:443/uber/bollywoodnow/icecast.audio",
+    "countrycode": "IN",
+    "tags": "music"
+  },
+  {
+    "name": "Bollywood Love",
+    "url": "https://nl4.mystreaming.net:443/uber/bollywoodlove/icecast.audio",
+    "countrycode": "IN",
+    "tags": "music"
+  },
+  {
+    "name": "Bollywood Mix",
+    "url": "https://nl4.mystreaming.net:443/uber/bollywoodmix/icecast.audio",
+    "countrycode": "IN",
+    "tags": "music"
+  },
+  {
+    "name": "Bollywood Shahruhkhan",
+    "url": "https://nl4.mystreaming.net:443/uber/bollywoodshahrukhkhan/icecast.audio",
+    "countrycode": "IN",
+    "tags": "music"
+  },
+  {
+    "name": "BongOnet - Go YesterYears",
+    "url": "https://stream.zeno.fm/tn1b0xxr6x8uv",
+    "countrycode": "IN",
+    "tags": "N/A"
+  },
+  {
+    "name": "channpardesi",
+    "url": "https://mehramedia.in:3021/;",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Chennai FM Rainbow",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio022/chunklist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Club FM 94.3",
+    "url": "https://eu10.fastcast4u.com/clubfmuae",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "CMR FM Tamil HD",
+    "url": "https://live.cmr24.net/CMR/TamilHD-MQ/icecast.audio",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "CMR Hindi FM Radio",
+    "url": "https://live.cmr24.net/CMR/Desi_Music-MQ/icecast.audio",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "cmr-tamil-hd-radio",
+    "url": "https://live.cmr24.net/CMR/TamilHD-HQ/icecast.audio",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "cmrthamilfm",
+    "url": "https://live.cmr24.net/CMR/CMR-MQ/icecast.audio",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Cricket Commentary",
+    "url": "https://a1.asurahosting.com:9210/radio.mp3",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Desi Evergreen 2",
+    "url": "http://eu1.reliastream.com:7103/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "devaprasannam-radio",
+    "url": "https://devaprasannam-a9media.radioca.st/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Dil FM UK",
+    "url": "https://my4.radiolize.com/radio/8110/radio.mp3",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "dindigul-radio",
+    "url": "https://spserver.sscast2u.in/dindigulcityfm/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "etr-fm",
+    "url": "https://bud.streampanel.net:6257/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "FM AIR Gorakhpur",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio203/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "FM Rainbow Chennai",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio194/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": "fm rainbow,tamil"
+  },
+  {
+    "name": "Fm rainbow Coimbatore",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio017/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": "classical"
+  },
+  {
+    "name": "FM Rainbow Krishnaveni Vijayawada",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio174/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": "smooth jazz"
+  },
+  {
+    "name": "fmgoldtamil",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio021/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Fn F Fm",
+    "url": "http://main.weefmgrenada.com:5032/",
+    "countrycode": "IN",
+    "tags": "music"
+  },
+  {
+    "name": "GuruBox Satsang",
+    "url": "https://azura.shoutca.st/radio/8200/radio.mp3",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Hand Of Jesus - AFRICAN",
+    "url": "https://dc1.serverse.com/proxy/hojafrican/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - BANGLA",
+    "url": "https://dc1.serverse.com/proxy/hojbengali/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - BIBLE INFORMATION",
+    "url": "https://dc1.serverse.com/proxy/hoj5/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - CHINESE",
+    "url": "https://dc1.serverse.com/proxy/hojchinese/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - DANIEL",
+    "url": "https://dc1.serverse.com/proxy/hoj2/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - END TIME - TAMIL",
+    "url": "https://dc1.serverse.com/proxy/hojendtime/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - ENGLISH",
+    "url": "https://dc1.serverse.com/proxy/hojenglish/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - ESTHER RANI",
+    "url": "https://dc1.serverse.com/proxy/hoj1/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - FRENCH",
+    "url": "https://dc1.serverse.com/proxy/hojfrenc/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - GUJARATI",
+    "url": "https://dc1.serverse.com/proxy/hojgujarati/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - HEBREW",
+    "url": "https://dc1.serverse.com/proxy/hojhebrew/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - HINDI",
+    "url": "https://dc1.serverse.com/proxy/hojhindi/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - KANNADA",
+    "url": "https://dc1.serverse.com/proxy/hojkannada/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - KONKANI",
+    "url": "https://dc1.serverse.com/proxy/hojkonkani/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - MALAYALAM",
+    "url": "https://dc1.serverse.com/proxy/hojmalayalam/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - MANIPURI",
+    "url": "https://dc1.serverse.com/proxy/hojmanipuri/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - MARATHI",
+    "url": "https://dc1.serverse.com/proxy/hojmarathi/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - MIZO",
+    "url": "https://dc1.serverse.com/proxy/hojmizo/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - NEPALI",
+    "url": "https://dc1.serverse.com/proxy/hojnepali/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - ODIA",
+    "url": "https://dc1.serverse.com/proxy/hojoriya/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - PAUL",
+    "url": "https://dc1.serverse.com/proxy/hoj4/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - PETER",
+    "url": "https://dc1.serverse.com/proxy/hoj3/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - PUNJABI",
+    "url": "https://dc1.serverse.com/proxy/hojpunjabi/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - TAMIL",
+    "url": "https://dc1.serverse.com/proxy/hojtamil/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - TAMIL BIBLE",
+    "url": "https://dc1.serverse.com/proxy/hojbible/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - TAMIL KIDS",
+    "url": "https://dc1.serverse.com/proxy/hojkids/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - TELUGU",
+    "url": "https://dc1.serverse.com/proxy/hojtelugu/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hand Of Jesus - URDU",
+    "url": "https://dc1.serverse.com/proxy/hojurdu/stream",
+    "countrycode": "IN",
+    "tags": "christian"
+  },
+  {
+    "name": "Hazur Sahib Live",
+    "url": "http://radio2.sikhnet.com:8038/live",
+    "countrycode": "IN",
+    "tags": "religious,shabads"
+  },
+  {
+    "name": "Hello FM Salem",
+    "url": "https://stream.zeno.fm/4g65yz9gg0quv",
+    "countrycode": "IN",
+    "tags": "N/A"
+  },
+  {
+    "name": "Himal Hindi Classic Radio",
+    "url": "https://streaming.webhostnepal.com/8012/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "India TV",
+    "url": "https://poclive-indiatvnews.akamaized.net/hlslive/Admin/px0219297/live/digital/chunklist_0.m3u8",
+    "countrycode": "IN",
+    "tags": "news"
+  },
+  {
+    "name": "indianlinkradio",
+    "url": "https://indianlink1.radioca.st/;",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "isaitamilfm",
+    "url": "https://spserver.sscast2u.in/isaitamilfm/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "ISHQ FM 104.8",
+    "url": "https://2.mystreaming.net:443/uber/bollywoodlove/icecast.audio",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "itr",
+    "url": "https://radio5.pro-fhi.net/flux-hgtidrcv/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "iyalisai-bhakti-radio",
+    "url": "https://mhariraa.radioca.st/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Kathiravan Fm",
+    "url": "https://kathiravanfm-prabak78.radioca.st/stream",
+    "countrycode": "IN",
+    "tags": "classical"
+  },
+  {
+    "name": "kochifm",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio045/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Kodai FM",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio051/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "kodai-ragam-fm",
+    "url": "https://sp.radiotamilonline.com/8006/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Kool FM Hyderabad (EST)",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/HYD_ENG_ESTAAC.aac",
+    "countrycode": "IN",
+    "tags": "N/A"
+  },
+  {
+    "name": "Kool FM Hyderabad (PST)",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/HYD_ENG_PSTAAC.aac",
+    "countrycode": "IN",
+    "tags": "N/A"
+  },
+  {
+    "name": "lakshaypar",
+    "url": "https://lakshyapar.getstreamhosting.com:8100/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "madhuramradio",
+    "url": "https://spserver.sscast2u.in/madhuramradio/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Melody Radio",
+    "url": "https://a1.asurahosting.com/listen/melody_radio/radio.mp3",
+    "countrycode": "IN",
+    "tags": "N/A"
+  },
+  {
+    "name": "Mirchi Love",
+    "url": "https://nl4.mystreaming.net:443/uber/lrbollywood/icecast.audio",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Namathu FM",
+    "url": "https://s3.voscast.com:10527/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Nila Fm HD  bollywood",
+    "url": "http://comet.shoutca.st:8074/",
+    "countrycode": "IN",
+    "tags": "music"
+  },
+  {
+    "name": "Osho Radio",
+    "url": "http://radioe.dns.osho.com:8348/live",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "pothikaifm",
+    "url": "https://mars.streamerr.co/8274/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Punnagai Radio Hd",
+    "url": "https://onair.punnagairadio.com/punnagairadiohd/stream",
+    "countrycode": "IN",
+    "tags": "tamil cinema music,tamil fm,tamil hits,tamil melody songs,tamil music,tamil radio"
+  },
+  {
+    "name": "Radio Aashiqanaa",
+    "url": "https://sonic.onlineaudience.co.uk/8114/stream",
+    "countrycode": "IN",
+    "tags": "90s,bollywood,hindi"
+  },
+  {
+    "name": "Radio Bindaas",
+    "url": "https://liveradio.lexiconcpl.com:8443/radiobindaas.mp3",
+    "countrycode": "IN",
+    "tags": "music"
+  },
+  {
+    "name": "Radio Dehotties",
+    "url": "https://s6.myradiostream.com/:15054/;",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Radio Dhaakad",
+    "url": "https://radiodhaakad.com:8000/live",
+    "countrycode": "IN",
+    "tags": "folk"
+  },
+  {
+    "name": "Radio Dunia Odia",
+    "url": "https://stream.justneed.in:2087/listen/radio_dunia/radio.mp3",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Radio Fiji Two",
+    "url": "https://peridot.streamguys1.com:7150/RFTwo",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Radio Khushkhabri",
+    "url": "http://edge-audio-03-gos2.sharp-stream.com/khushkhabri.mp3",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Radio Lemon Bengaluru",
+    "url": "https://schedule.radiolemonlive.com:7443/radio/8000/live",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Radio Mallu",
+    "url": "https://usa15.fastcast4u.com/proxy/radiomall/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Radio Mirchi Hyderabad (EST)",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/HYD_TEL_ESTAAC.aac",
+    "countrycode": "IN",
+    "tags": "N/A"
+  },
+  {
+    "name": "Radio Mirchi Hyderabad (PST)",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/HYD_TEL_PSTAAC.aac",
+    "countrycode": "IN",
+    "tags": "N/A"
+  },
+  {
+    "name": "Radio Naggar",
+    "url": "https://s3.voscast.com:11195/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Radio Olive",
+    "url": "https://23623.live.streamtheworld.com:443/OLIVE1063.mp3",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Radio Olive Kids",
+    "url": "https://14983.live.streamtheworld.com:443/RADIO_OLIVE_CLUB_S04AAC.aac",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Radio Olive Retro",
+    "url": "https://14613.live.streamtheworld.com:443/RADIO_OLIVE_RETRO_S03_SC",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Radio Rishikesh",
+    "url": "http://s4.voscast.com:9338/stream",
+    "countrycode": "IN",
+    "tags": "music"
+  },
+  {
+    "name": "Radio Suno 91.7 FM",
+    "url": "http://22713.live.streamtheworld.com:80/SUNO917_SC",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Radio Suno Malayalam 91.7",
+    "url": "https://22603.live.streamtheworld.com:443/SUNO917_SC",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Radio Suno Tamil",
+    "url": "https://14613.live.streamtheworld.com:443/RADIO_SUNO_TAMIL_S01.mp3",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Radio Varsha 90.8 FM",
+    "url": "https://sonic.onlineaudience.co.uk/8140/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Radio Vishwas",
+    "url": "https://streamasiacdn.atc-labs.com/radiovishwas.aac",
+    "countrycode": "IN",
+    "tags": "music"
+  },
+  {
+    "name": "Radio Vishwas 90.8",
+    "url": "https://dgnlfn5aus0c6.cloudfront.net/radiovishwas.m3u8",
+    "countrycode": "IN",
+    "tags": "music"
+  },
+  {
+    "name": "radio-petti-5-1",
+    "url": "https://radiopetti.out.airtime.pro/radiopetti_a",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "radiolemonlive",
+    "url": "https://schedule.radiolemonlive.com:7443/listen/radio_lemon_live_bangalore/live",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "radiomirchibengaluru",
+    "url": "https://14983.live.streamtheworld.com:443/RADIO_SUNO_MELODY_S06.mp3",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "radiopunjabiusa",
+    "url": "https://s5.voscast.com:9281/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "radiosuno",
+    "url": "https://22673.live.streamtheworld.com:443/SUNO917_SC",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "radiosunokannada",
+    "url": "https://14613.live.streamtheworld.com:443/RADIO_SUNO_MELODY_S06.mp3",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "radiosunomalayalam",
+    "url": "https://22533.live.streamtheworld.com:443/SUNO917_SC",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "radiotarana",
+    "url": "https://peridot.streamguys1.com:7150/Tarana.aac",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "ragamfmmelur",
+    "url": "https://spserver.sscast2u.in/melurragamfm/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Rangilo Gujarati",
+    "url": "http://s9.voscast.com:7402/",
+    "countrycode": "IN",
+    "tags": "folk,gujarati"
+  },
+  {
+    "name": "Rdehotties",
+    "url": "http://s6.myradiostream.com:15054/",
+    "countrycode": "IN",
+    "tags": "music"
+  },
+  {
+    "name": "Sangeet 106.1 FM",
+    "url": "https://audio-edge-3mayu.fra.h.radiomast.io/22e2c991-fc0c-4242-8cba-0a64d0aea809",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "sgpc1",
+    "url": "http://old.sgpc.net/hukumnama/jpeg%20hukamnama/katha.mp3",
+    "countrycode": "IN",
+    "tags": "religious"
+  },
+  {
+    "name": "shreyaghosal",
+    "url": "https://2.mystreaming.net:443/uber/bollywoodshreyaghosal/icecast.audio",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Sitara FM",
+    "url": "https://server6.radio-streams.net:18048/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Spooler POD Radio",
+    "url": "https://cast5.asurahosting.com/proxy/spooler/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Sripad Radio",
+    "url": "https://shripadradio.radioca.st/",
+    "countrycode": "IN",
+    "tags": "music"
+  },
+  {
+    "name": "sstamilradio",
+    "url": "https://free.rcast.net/68750",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Sudarshan News",
+    "url": "https://ott.livelegitpro.in/pusa/sudarshantv/tracks-a1/index.fmp4.m3u8",
+    "countrycode": "IN",
+    "tags": "local news,national news,news"
+  },
+  {
+    "name": "tamil-fm",
+    "url": "https://shaincast.caster.fm:47814/listen.mp3",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "tamilragam",
+    "url": "https://cast4.asurahosting.com/proxy/neville/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "thaalam-radio",
+    "url": "https://thaalam.out.airtime.pro/thaalam_b",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Thamileelathil Irunthu Pulikalinkural",
+    "url": "http://uk1.streamingpulse.com:7028/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "The Better FM",
+    "url": "https://iceant.eclipse-streaming.co.za:8443/TWR-music.mp3",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "thendralradio",
+    "url": "https://thenralw.radioca.st/LiveStream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "thuli-vaanoli",
+    "url": "https://s4.voscast.com:8735/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Tinder Radio",
+    "url": "https://2.mystreaming.net:443/er/bollywood/icecast.audio",
+    "countrycode": "IN",
+    "tags": "bollywood,hindi,new songs"
+  },
+  {
+    "name": "twr-india-tamil",
+    "url": "https://fm.radio882.com/radio/8010/tamil.mp3",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "valasaivanoli",
+    "url": "https://spserver.sscast2u.in/valasaivanoli/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Vani Online Radio",
+    "url": "https://spserver.sscast2u.in/8166/stream",
+    "countrycode": "IN",
+    "tags": "regional music"
+  },
+  {
+    "name": "Vividh Bharati Vijayawada",
+    "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio176/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "West Indian Vibes Radio",
+    "url": "https://s6.citrus3.com:8396/stream",
+    "countrycode": "IN",
+    "tags": ""
+  },
+  {
+    "name": "Xpression Fm bollywood",
+    "url": "https://casper.radioca.st/",
+    "countrycode": "IN",
+    "tags": "music"
+  },
+  {
+    "name": "Yoga IP-TV",
+    "url": "https://stream.swamiji.tv/YogaIPTV/ngrp:YogaStream_mobile/playlist.m3u8",
+    "countrycode": "IN",
+    "tags": "N/A"
+  },
+  {
+    "name": "ZBI Radio",
+    "url": "https://zbir.out.airtime.pro/zbir_a",
+    "countrycode": "IN",
+    "tags": "N/A"
+  },
+  {
+    "name": "IranRadio: Die Stimme der Islamischen Republik Iran",
+    "url": "https://live.iranradio.ir:8190/live-de.mp3",
+    "countrycode": "IR",
+    "tags": "information"
+  },
+  {
+    "name": "IRIB_Ava",
+    "url": "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-nama-ava/playlist.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "IRIB_Booshehr",
+    "url": "http://s0.cdn1.iranseda.ir:1935/liveedgeprovincial/radio-booshehr/playlist.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "IRIB_Eghtesad",
+    "url": "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-eghtesad/playlist.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "IRIB_Enghelab",
+    "url": "http://s0.cdn1.iranseda.ir:1935/liveedge/radio-monasebati/chunklist_w38298230.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "IRIB_English",
+    "url": "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-english/chunklist_w1656473412.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "IRIB_Esfahan",
+    "url": "http://s0.cdn1.iranseda.ir:1935/liveedgeprovincial/radio-esfahan/playlist.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "IRIB_Farhang",
+    "url": "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-farhang/playlist.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "IRIB_Fars",
+    "url": "http://s0.cdn1.iranseda.ir:1935/liveedgeprovincial/radio-fars/playlist.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "IRIB_Goftegoo",
+    "url": "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-goftego/chunklist_w755519715.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "IRIB_Iran",
+    "url": "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-iran/playlist.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "IRIB_Javan",
+    "url": "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-javan/playlist.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "IRIB_Khalije fars",
+    "url": "http://s0.cdn1.iranseda.ir:1935/liveedgeprovincial/radio-hormozgan/playlist.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "IRIB_Khoozestan",
+    "url": "http://s0.cdn1.iranseda.ir:1935/liveedgeprovincial/radio-khoozestan/playlist.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "IRIB_Kordestan",
+    "url": "https://s4.cdn3.iranseda.ir/liveedgeprovincial/radio-kordestan/playlist.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "IRIB_Maaref",
+    "url": "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-maaref/chunklist_w315273789.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "IRIB_Namayesh",
+    "url": "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-namayesh/playlist.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "IRIB_Payam",
+    "url": "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-payam/playlist.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "IRIB_Quran",
+    "url": "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-quran/chunklist_w847745462.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "IRIB_Saba",
+    "url": "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-saba/playlist.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "IRIB_Salamat",
+    "url": "http://s0.cdn1.iranseda.ir:1935/liveedge/radio-salamat/chunklist_w902576092.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "IRIB_Talavat",
+    "url": "http://s0.cdn1.iranseda.ir:1935/liveedge/radio-talavat/chunklist_w2140215930.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "IRIB_Tehran",
+    "url": "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-tehran/playlist.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "IRIB_Varzesh",
+    "url": "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-varzesh/playlist.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "Pars Today Turkısh",
+    "url": "https://live.iranradio.ir:8020/live-tr.mp3",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "Radio-Mazandaran",
+    "url": "http://s0.cdn1.iranseda.ir:1935/liveedgeprovincial/radio-mazandaran/playlist.m3u8",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "رادیو اینترنتی دانشگاه پیام نور بیجار (آزمایشی)",
+    "url": "https://radio.pnubijar.ac.ir/listen/pnubijar/Radio",
+    "countrycode": "IR",
+    "tags": ""
+  },
+  {
+    "name": "زيارت (الزيارات)",
+    "url": "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-ziarat/chunklist_w2134049895.m3u8",
+    "countrycode": "IR",
+    "tags": "shia,اسلام,زيارات,زيارت"
+  },
+  {
+    "name": "قرآن، طعم آفتاب (زنده)",
+    "url": "http://s1.cdn2.iranseda.ir:1935/liveedge/radio-quran/chunklist_w1668184178.m3u8",
+    "countrycode": "IR",
+    "tags": "iran,iraq,quran,القرآن,القرآن الكريم,قرآن"
+  },
+  {
+    "name": "Dream media radio",
+    "url": "https://streaming.radio.co/s10390b639/listen",
+    "countrycode": "PK",
+    "tags": "custom"
+  },
+  {
+    "name": "fm 101 Lahore",
+    "url": "https://whmsonic.radio.gov.pk:7000/101lahore",
+    "countrycode": "PK",
+    "tags": "custom"
+  },
+  {
+    "name": "fm.92.",
+    "url": "http://s47.myradiostream.com:12804/listen.m4a",
+    "countrycode": "PK",
+    "tags": "classical"
+  },
+  {
+    "name": "Health",
+    "url": "https://whmsonic.radio.gov.pk:7000/Health",
+    "countrycode": "PK",
+    "tags": "custom"
+  },
+  {
+    "name": "Mera FM",
+    "url": "https://samaakhi107-itelservices.radioca.st/stream/;",
+    "countrycode": "PK",
+    "tags": "Entertainment, Hits, Music, News"
+  },
+  {
+    "name": "naat",
+    "url": "http://philae.shoutca.st:8640/naat",
+    "countrycode": "PK",
+    "tags": "classical"
+  },
+  {
+    "name": "Pakistanichatrooms",
+    "url": "https://stream.zeno.fm/uh4cw60df18uv",
+    "countrycode": "PK",
+    "tags": "Active Rock, Asian, Classics, Folk"
+  },
+  {
+    "name": "Planet FM 87.6",
+    "url": "https://whmsonic.radio.gov.pk:7042/stream.mp3/;",
+    "countrycode": "PK",
+    "tags": "Entertainment, Information, News"
+  },
+  {
+    "name": "Power Radio FM 99",
+    "url": "https://stream.zenolive.com/xh2e8vsz1uquv",
+    "countrycode": "PK",
+    "tags": "custom"
+  },
+  {
+    "name": "radeo mashaal",
+    "url": "https://stream.radiojar.com/x9zb3ycpn3quv",
+    "countrycode": "PK",
+    "tags": "custom"
+  },
+  {
+    "name": "Radio Masti",
+    "url": "https://eu8.fastcast4u.com/proxy/itsmajidshabbir/stream/;",
+    "countrycode": "PK",
+    "tags": "custom"
+  },
+  {
+    "name": "Radio One FM 91 Gwadar",
+    "url": "http://cc.vmakerhost.com:8147/stream",
+    "countrycode": "PK",
+    "tags": "music,news,radio one fm 91 gwadar,talk"
+  },
+  {
+    "name": "Radio Pakistan - External Service",
+    "url": "https://whmsonic.radio.gov.pk:7006/stream/;",
+    "countrycode": "PK",
+    "tags": "Information, News"
+  },
+  {
+    "name": "Radio Pakistan - FM 94 Sports",
+    "url": "https://whmsonic.radio.gov.pk:7007/stream/;",
+    "countrycode": "PK",
+    "tags": "Art, Culture, Music, Pakistani, Public, Sports"
+  },
+  {
+    "name": "Radio Pakistan - News and Current Affairs Channel (NCAC)",
+    "url": "https://whmsonic.radio.gov.pk:7004/stream/;",
+    "countrycode": "PK",
+    "tags": "Information, News"
+  },
+  {
+    "name": "Radio Pakistan Khuzdar",
+    "url": "https://whmsonic.radio.gov.pk:8062/stream/;",
+    "countrycode": "PK",
+    "tags": "News, Talk"
+  },
+  {
+    "name": "Radio Pakistan Larkana",
+    "url": "https://whmsonic.radio.gov.pk:8050/stream/;",
+    "countrycode": "PK",
+    "tags": "Government, Information, News, Talk"
+  },
+  {
+    "name": "ranara radeo",
+    "url": "https://stream.zeno.fm/2zf0h6z4cy8uv",
+    "countrycode": "PK",
+    "tags": "custom"
+  },
+  {
+    "name": "shaska fm",
+    "url": "https://stream.zeno.fm/d4aec85tn2zuv",
+    "countrycode": "PK",
+    "tags": "custom"
+  },
+  {
+    "name": "Sindh police fm",
+    "url": "https://sindhpolice-awazradionetwork.radioca.st/stream/;",
+    "countrycode": "PK",
+    "tags": "custom"
+  },
+  {
+    "name": "Suno FM Multan",
+    "url": "https://stream.zeno.fm/evbchqja5oetv",
+    "countrycode": "PK",
+    "tags": "custom"
+  },
+  {
+    "name": "Suno FM Muzaffarabad",
+    "url": "https://stream.zeno.fm/wvgdx4th644uv",
+    "countrycode": "PK",
+    "tags": "custom"
+  },
+  {
+    "name": "Suno FM Peshawar",
+    "url": "https://stream.zeno.fm/urwuvrz28gtuv",
+    "countrycode": "PK",
+    "tags": "custom"
+  },
+  {
+    "name": "Suno FM Quetta",
+    "url": "https://stream.zeno.fm/nvvbgyewxksuv",
+    "countrycode": "PK",
+    "tags": "custom"
+  },
+  {
+    "name": "valley FM 103",
+    "url": "https://stream.zeno.fm/s96ccqggr2zuv",
+    "countrycode": "PK",
+    "tags": "custom"
+  },
+  {
+    "name": "World FM pakistan",
+    "url": "https://stream.zeno.fm/tty4gmu30ehvv",
+    "countrycode": "PK",
+    "tags": "custom"
+  },
+  {
+    "name": ".ماهر المعيقلي",
+    "url": "https://backup.qurango.net/radio/maher",
+    "countrycode": "SA",
+    "tags": "classical"
+  },
+  {
+    "name": "AFN 360 Global Gravity 105.9 FM",
+    "url": "http://17793.live.streamtheworld.com/AFN_GRV_SC",
+    "countrycode": "SA",
+    "tags": "american forces network,club,urban"
+  },
+  {
+    "name": "AHLA AL QASEED FM",
+    "url": "https://ahlalqaseedfm-radio.mbc.net/ahlalqaseedfm-radio.m3u8",
+    "countrycode": "SA",
+    "tags": ""
+  },
+  {
+    "name": "GMA News TV Middle East HD",
+    "url": "https://stream.gmanews.tv/ioslive/livestream/playlist.m3u8",
+    "countrycode": "SA",
+    "tags": "news"
+  },
+  {
+    "name": "Kapatid FM 95.8",
+    "url": "https://qp-pldt-live-grp-05-prod.akamaized.net/out/u/radyo5_qp.m3u8",
+    "countrycode": "SA",
+    "tags": "entertainment,news"
+  },
+  {
+    "name": "MIX FM KSA",
+    "url": "https://s1.voscast.com:11377/live.mp3",
+    "countrycode": "SA",
+    "tags": ""
+  },
+  {
+    "name": "MOOD FM",
+    "url": "https://moodfm-radio.mbc.net/moodfm-radio.m3u8",
+    "countrycode": "SA",
+    "tags": ""
+  },
+  {
+    "name": "OFW Kabayan Radio 105.5 FM",
+    "url": "https://c2.radioboss.fm:18478/stream",
+    "countrycode": "SA",
+    "tags": "opm,variety,world middle east"
+  },
+  {
+    "name": "QURAN KAREEM",
+    "url": "https://quraanfm-radio.mbc.net/quraanfm-radio.m3u8",
+    "countrycode": "SA",
+    "tags": "quran,religious"
+  },
+  {
+    "name": "Radio Asharq",
+    "url": "https://svs.itworkscdn.net/asharqradioalive/asharqradioa/playlist.m3u8",
+    "countrycode": "SA",
+    "tags": ""
+  },
+  {
+    "name": "Radio Asharq with Bloomberg / راديو الشرق مع بلومبرغ",
+    "url": "https://l3.itworkscdn.net/asharqradioalive/asharqradioa/icecast.audio",
+    "countrycode": "SA",
+    "tags": "arabic,business,talk"
+  },
+  {
+    "name": "SkyRadio FM 105.5",
+    "url": "https://cp11.serverse.com/proxy/skyradio/stream",
+    "countrycode": "SA",
+    "tags": "variety"
+  },
+  {
+    "name": "WANASAH",
+    "url": "https://wanasahfm-radio.mbc.net/wanasahfm-radio.m3u8",
+    "countrycode": "SA",
+    "tags": "music"
+  },
+  {
+    "name": "Wanasah FM",
+    "url": "https://wanasahfm-radio.mbc.net/wanasahfm-radio_1.m3u8",
+    "countrycode": "SA",
+    "tags": ""
+  },
+  {
+    "name": "إذاعة طريق السلف",
+    "url": "https://airtime.salafwayfm.ly/",
+    "countrycode": "SA",
+    "tags": "classical"
+  },
+  {
+    "name": "إذاعة محمد أيوب",
+    "url": "https://qurango.net/radio/mohammed_ayyub",
+    "countrycode": "SA",
+    "tags": "classical"
+  },
+  {
+    "name": "تفسير القرآن الكريم",
+    "url": "https://qurango.net/radio/tafseer",
+    "countrycode": "SA",
+    "tags": "classical"
+  },
+  {
+    "name": "1 classic",
+    "url": "http://streamingp.shoutcast.com/JamendoLounge",
+    "countrycode": "US",
+    "tags": "classic"
+  },
+  {
+    "name": "100 Hip Hop and RNB FM (Official)",
+    "url": "https://streaming.shoutcast.com/100-hip-hop-and-rnb-fm",
+    "countrycode": "US",
+    "tags": "hip-hop,rap hiphop rnb,ridwan,rnb"
+  },
+  {
+    "name": "100.7 KGMO THE Classic Rock Station",
+    "url": "https://ice.wbcengineering.com:8106/stream",
+    "countrycode": "US",
+    "tags": "classic rock"
+  },
+  {
+    "name": "100.7 The Bay",
+    "url": "https://ais-sa1.streamon.fm/7225_48k.aac",
+    "countrycode": "US",
+    "tags": "classic rock"
+  },
+  {
+    "name": "101 The Fox",
+    "url": "https://18423.live.streamtheworld.com:443/KCFXFMAAC.aac",
+    "countrycode": "US",
+    "tags": "classic rock"
+  },
+  {
+    "name": "101.5 KPLA",
+    "url": "https://24923.live.streamtheworld.com:443/KPLAFMAAC.aac",
+    "countrycode": "US",
+    "tags": "adult contemporary"
+  },
+  {
+    "name": "101.7 KSAM",
+    "url": "https://ice23.securenetsystems.net/KSAM",
+    "countrycode": "US",
+    "tags": "country"
+  },
+  {
+    "name": "102.1 & 105.3 The Shark WSAK/WSHK",
+    "url": "https://prod-3-238-155-54.amperwave.net/townsquare-wshkfmaac-ibc3",
+    "countrycode": "US",
+    "tags": "classic hits,local news,news"
+  },
+  {
+    "name": "102.1 The Fox",
+    "url": "https://18153.live.streamtheworld.com:443/WMXTFMAAC.aac",
+    "countrycode": "US",
+    "tags": "classic rock"
+  },
+  {
+    "name": "102.3 The Long Drive - Yakima, WA",
+    "url": "https://orbit.citrus3.com:8256/stream",
+    "countrycode": "US",
+    "tags": "indie,pop,rock"
+  },
+  {
+    "name": "102.5 WBAZ LONG ISLAND",
+    "url": "https://prod-100-24-6-34.amperwave.net/longisland-wbazfmaac-ibc1",
+    "countrycode": "US",
+    "tags": "adult contemporary,music"
+  },
+  {
+    "name": "103.3 Country",
+    "url": "https://18153.live.streamtheworld.com:443/WKDFFMAAC",
+    "countrycode": "US",
+    "tags": "country"
+  },
+  {
+    "name": "103.3 eD-FM",
+    "url": "https://22963.live.streamtheworld.com:443/KDRFFMAAC.aac",
+    "countrycode": "US",
+    "tags": "adult hits"
+  },
+  {
+    "name": "103.5 WGRR",
+    "url": "https://18153.live.streamtheworld.com:443/WGRRFMAAC.aac",
+    "countrycode": "US",
+    "tags": "classic hits"
+  },
+  {
+    "name": "104.1 KRBE",
+    "url": "https://14993.live.streamtheworld.com:443/KRBEFMAAC.aac",
+    "countrycode": "US",
+    "tags": "pop,top 40"
+  },
+  {
+    "name": "104.1 The Hawk",
+    "url": "https://27163.live.streamtheworld.com/KHKKFM.mp3",
+    "countrycode": "US",
+    "tags": "classic rock"
+  },
+  {
+    "name": "104.3 HITfm",
+    "url": "https://14553.live.streamtheworld.com:443/XHTO_FMAAC.aac",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "104.5 Radio Latina",
+    "url": "https://18003.live.streamtheworld.com:443/XLTNFM_SC",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "105.7 R&B Classic",
+    "url": "https://ais-sa1.streamon.fm/7281_64k.aac",
+    "countrycode": "US",
+    "tags": "r&b music"
+  },
+  {
+    "name": "105.7 The X Rocks",
+    "url": "https://15313.live.streamtheworld.com:443/WIXOFMAAC.aac",
+    "countrycode": "US",
+    "tags": "rock"
+  },
+  {
+    "name": "105.9 FM WMAL",
+    "url": "https://18163.live.streamtheworld.com:443/WMALFMAAC.aac",
+    "countrycode": "US",
+    "tags": "news,talk"
+  },
+  {
+    "name": "1050 AM KTBL",
+    "url": "https://17803.live.streamtheworld.com:443/KTBLAMAAC.aac",
+    "countrycode": "US",
+    "tags": "news,talk"
+  },
+  {
+    "name": "106.5 & 860 WNOV",
+    "url": "https://crystalout.surfernetwork.com:8001/WNOV-AM_MP3",
+    "countrycode": "US",
+    "tags": "urban contemporary"
+  },
+  {
+    "name": "106.7 The Krewe",
+    "url": "https://27143.live.streamtheworld.com:443/KKNDFMAAC.aac",
+    "countrycode": "US",
+    "tags": "classic hits"
+  },
+  {
+    "name": "106.9 The Ranch",
+    "url": "https://15693.live.streamtheworld.com:443/KRVFFMAAC.aac",
+    "countrycode": "US",
+    "tags": "country"
+  },
+  {
+    "name": "107.1 A1A",
+    "url": "https://14153.live.streamtheworld.com:443/WAOAFMAAC.aac",
+    "countrycode": "US",
+    "tags": "pop,top 40"
+  },
+  {
+    "name": "107.1 FM The Boss - WWZY (Long Branch, New Jersey, USA)",
+    "url": "https://prod-54-162-171-6.amperwave.net/press-wwzyfmaac-hlsc1.m3u8/",
+    "countrycode": "US",
+    "tags": "classic rock,rock"
+  },
+  {
+    "name": "107.3 Alternative - Cleveland, Ohio",
+    "url": "https://18163.live.streamtheworld.com:443/WNWVFMAAC_SC",
+    "countrycode": "US",
+    "tags": "alternative rock,rock"
+  },
+  {
+    "name": "107.3 The Vibe",
+    "url": "https://22963.live.streamtheworld.com/KMJKFM_SC",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "107.5 The Game",
+    "url": "https://15313.live.streamtheworld.com:443/WNKTFMAAC.aac",
+    "countrycode": "US",
+    "tags": "sports"
+  },
+  {
+    "name": "107.9 The Mix",
+    "url": "https://26383.live.streamtheworld.com:443/WNTRFMAAC.aac",
+    "countrycode": "US",
+    "tags": "adult contemporary"
+  },
+  {
+    "name": "107.9 The Mix WNTR",
+    "url": "https://18823.live.streamtheworld.com/WNTRFM_SC",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "113.FM - Awesome 80s",
+    "url": "http://113fm-atunwadigital.streamguys1.com/1003",
+    "countrycode": "US",
+    "tags": "80s"
+  },
+  {
+    "name": "113.FM XMRR Genre Free Radio",
+    "url": "https://113fm-atunwadigital.streamguys1.com/1070",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "1250 WTMA",
+    "url": "https://15693.live.streamtheworld.com:443/WTMAAMAAC.aac",
+    "countrycode": "US",
+    "tags": "news,talk"
+  },
+  {
+    "name": "1440 WNFL",
+    "url": "https://mwc.streamguys1.com/wnfl-aac",
+    "countrycode": "US",
+    "tags": "sports"
+  },
+  {
+    "name": "1560 The Franchise 2",
+    "url": "https://18243.live.streamtheworld.com:443/KEBCAMAAC.aac",
+    "countrycode": "US",
+    "tags": "sports"
+  },
+  {
+    "name": "1580 The Fanatic",
+    "url": "https://ice41.securenetsystems.net/KQFN",
+    "countrycode": "US",
+    "tags": "sports"
+  },
+  {
+    "name": "1980s.FM",
+    "url": "http://hi5.1980s.fm/;stream.mp3",
+    "countrycode": "US",
+    "tags": "80s,classic hits,classic rock,richmond"
+  },
+  {
+    "name": "24/7 Christmas Music Radio Station",
+    "url": "http://das-edge09-live365-dal03.cdnstream.com/a29903",
+    "countrycode": "US",
+    "tags": "christmas music"
+  },
+  {
+    "name": "313.fm",
+    "url": "http://icecast.ofdoom.com:8000/burst.mp3",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "4u Classic Rock",
+    "url": "https://str4uice.streamakaci.com/4uclassicrock.mp3",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "4U Motown",
+    "url": "https://str4uice.streamakaci.com/4umotown.mp3",
+    "countrycode": "US",
+    "tags": "disco,r&b,soul"
+  },
+  {
+    "name": "4U Rock Live",
+    "url": "https://str4uice.streamakaci.com/4urocklive.mp3",
+    "countrycode": "US",
+    "tags": "hits,live,oldies,rock"
+  },
+  {
+    "name": "61 BLUES",
+    "url": "https://hts06.brascast.com:10182/live",
+    "countrycode": "US",
+    "tags": "blues"
+  },
+  {
+    "name": "80sHits Flac",
+    "url": "http://velocitynetdsl.com:8000/dtrs",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "89.5 KNCJ — Nevada Classical & Jazz",
+    "url": "https://kncjstream.com:8443/live",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "89.5 WMFV News",
+    "url": "https://wmfe-iad.streamguys1.com/wmfv",
+    "countrycode": "US",
+    "tags": "news,news talk,public service,talk"
+  },
+  {
+    "name": "90.1 KPFT",
+    "url": "https://streams.pacifica.org:9000/live_64",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "92 KQRS",
+    "url": "https://14933.live.streamtheworld.com:443/KQRSFMAAC.aac",
+    "countrycode": "US",
+    "tags": "classic rock"
+  },
+  {
+    "name": "92 PRO-FM",
+    "url": "https://18853.live.streamtheworld.com:443/WPROFMAAC.aac",
+    "countrycode": "US",
+    "tags": "pop,top 40"
+  },
+  {
+    "name": "92.3 KOMP",
+    "url": "https://22963.live.streamtheworld.com:443/KOMPFM.mp3",
+    "countrycode": "US",
+    "tags": "classic rock,rock"
+  },
+  {
+    "name": "92.3 NASH",
+    "url": "https://17803.live.streamtheworld.com:443/KRSTFMAAC.aac",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "92.5 KJJY",
+    "url": "https://14923.live.streamtheworld.com:443/KJJYFMAAC.aac",
+    "countrycode": "US",
+    "tags": "country"
+  },
+  {
+    "name": "92.5 The Fox",
+    "url": "https://22203.live.streamtheworld.com:443/WOFXFMAAC.aac",
+    "countrycode": "US",
+    "tags": "classic rock"
+  },
+  {
+    "name": "92.9 Peak FM",
+    "url": "https://14103.live.streamtheworld.com:443/KKPKFMAAC.aac",
+    "countrycode": "US",
+    "tags": "adult contemporary"
+  },
+  {
+    "name": "92.9 Shooter FM",
+    "url": "https://ais-sa1.streamon.fm/7052_32k.aac",
+    "countrycode": "US",
+    "tags": "country"
+  },
+  {
+    "name": "92Q Nashville",
+    "url": "https://18123.live.streamtheworld.com:443/WQQKFMAAC.aac",
+    "countrycode": "US",
+    "tags": "urban contemporary"
+  },
+  {
+    "name": "93.3 Jake FM",
+    "url": "https://14943.live.streamtheworld.com:443/KJKEFMAAC.aac",
+    "countrycode": "US",
+    "tags": "country"
+  },
+  {
+    "name": "93.3 THE Q",
+    "url": "https://17793.live.streamtheworld.com:443/KOBQFMAAC.aac",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "930 AM WKY ESPN Deportes",
+    "url": "https://25063.live.streamtheworld.com:443/WKYAMAAC.aac",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "93X",
+    "url": "https://18093.live.streamtheworld.com:443/KXXRFMAAC.aac",
+    "countrycode": "US",
+    "tags": "rock"
+  },
+  {
+    "name": "93X",
+    "url": "https://26313.live.streamtheworld.com:443/KXXRFMAAC.aac",
+    "countrycode": "US",
+    "tags": "rock"
+  },
+  {
+    "name": "94.1 KRNA",
+    "url": "https://prod-44-204-250-83.amperwave.net/townsquare-krnafmaac-hlsc3.m3u8",
+    "countrycode": "US",
+    "tags": "classic rock,music"
+  },
+  {
+    "name": "94.3 Nash Icon",
+    "url": "https://18433.live.streamtheworld.com:443/KAMOFMAAC.aac",
+    "countrycode": "US",
+    "tags": "country"
+  },
+  {
+    "name": "94.3 The Buck",
+    "url": "http://13.bteradio.com:9090/THEBUCK",
+    "countrycode": "US",
+    "tags": "country"
+  },
+  {
+    "name": "94.5 KSMB",
+    "url": "https://14623.live.streamtheworld.com:443/KSMBFMAAC.aac",
+    "countrycode": "US",
+    "tags": "pop,top 40"
+  },
+  {
+    "name": "94.7 The Buzz",
+    "url": "https://ice25.securenetsystems.net/WBZK",
+    "countrycode": "US",
+    "tags": "alternative rock,new rock,rock"
+  },
+  {
+    "name": "94.9 KCMO",
+    "url": "http://24933.live.streamtheworld.com/KCMOFMAAC_SC",
+    "countrycode": "US",
+    "tags": "classic hits"
+  },
+  {
+    "name": "95 KGGO",
+    "url": "https://14013.live.streamtheworld.com:443/KGGOFMAAC.aac",
+    "countrycode": "US",
+    "tags": "classic rock"
+  },
+  {
+    "name": "95.5 GLO",
+    "url": "https://18063.live.streamtheworld.com:443/WGLOFMAAC.aac",
+    "countrycode": "US",
+    "tags": "classic rock"
+  },
+  {
+    "name": "95.5 Nash Icon",
+    "url": "https://18683.live.streamtheworld.com:443/WWSMFMAAC",
+    "countrycode": "US",
+    "tags": "country"
+  },
+  {
+    "name": "95.5 WSB",
+    "url": "https://ad-oom-cmg.streamguys1.com/atl750/atl750-sgplayer-aac",
+    "countrycode": "US",
+    "tags": "news,talk"
+  },
+  {
+    "name": "95.9 FM & AM 610 The Sports Animal",
+    "url": "https://14013.live.streamtheworld.com:443/KNMLAMAAC.aac",
+    "countrycode": "US",
+    "tags": "sports"
+  },
+  {
+    "name": "95.9 THE SPORTS ANIMAL",
+    "url": "https://24923.live.streamtheworld.com:443/KNMLAMAAC.aac",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "96-7 KCAL Rocks",
+    "url": "https://14923.live.streamtheworld.com:443/KCALFMAAC.aac",
+    "countrycode": "US",
+    "tags": "rock"
+  },
+  {
+    "name": "96.5 KOIT",
+    "url": "https://bonneville.cdnstream1.com/2624_48.aac",
+    "countrycode": "US",
+    "tags": "adult contemporary"
+  },
+  {
+    "name": "96.5 KSOM",
+    "url": "http://hestia.cdnstream.com/1528_128",
+    "countrycode": "US",
+    "tags": "country"
+  },
+  {
+    "name": "96X - Memphis",
+    "url": "https://ais-sa3.cdnstream1.com/2599_128.aac",
+    "countrycode": "US",
+    "tags": "alternative,alternative / indie,alternative indie rock,alternative rock"
+  },
+  {
+    "name": "97.5 WONE Akron's Home of Rock & Roll",
+    "url": "http://15723.live.streamtheworld.com:3690/WONEFMAAC_SC",
+    "countrycode": "US",
+    "tags": "classic rock,rock"
+  },
+  {
+    "name": "97.7 The Bay",
+    "url": "https://www.streamvortex.com:8444/s/11030",
+    "countrycode": "US",
+    "tags": "classic rock"
+  },
+  {
+    "name": "97.9x WBSX-FM",
+    "url": "http://15693.live.streamtheworld.com:80/WBSXFM.mp3",
+    "countrycode": "US",
+    "tags": "rock"
+  },
+  {
+    "name": "97X",
+    "url": "https://das-edge09-live365-dal03.cdnstream.com/a10801",
+    "countrycode": "US",
+    "tags": "97.1,97.1 fm,97x,97x.fm,97xfm,christian,christian hip hop,christian rock,city church,madison,wixl,wixl-lp"
+  },
+  {
+    "name": "98.1 KKFM",
+    "url": "https://18543.live.streamtheworld.com:443/KKFMFMAAC.aac",
+    "countrycode": "US",
+    "tags": "classic rock,rock"
+  },
+  {
+    "name": "98.3 Nash Icon",
+    "url": "https://18153.live.streamtheworld.com:443/WMIMFMAAC.aac",
+    "countrycode": "US",
+    "tags": "country"
+  },
+  {
+    "name": "98.3 The Vibe",
+    "url": "http://18433.live.streamtheworld.com/KWQWFMAAC_SC",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "98.5 KTIS",
+    "url": "https://nwm.streamguys1.com/ktis-fm-1",
+    "countrycode": "US",
+    "tags": "christian contemporary"
+  },
+  {
+    "name": "98.5 WOMG",
+    "url": "https://15723.live.streamtheworld.com:443/WOMGFMAAC.aac",
+    "countrycode": "US",
+    "tags": "classic hits"
+  },
+  {
+    "name": "98.7 The Shark",
+    "url": "http://17643.live.streamtheworld.com:80/WPBBFMAACHI.aac",
+    "countrycode": "US",
+    "tags": "classic rock,tampa bay"
+  },
+  {
+    "name": "98.9 Magic FM",
+    "url": "https://18423.live.streamtheworld.com:443/KKMGFMAAC.aac",
+    "countrycode": "US",
+    "tags": "pop,top 40"
+  },
+  {
+    "name": "99.1 KLBP – Long Beach Public Radio",
+    "url": "http://icecast.klbp.org:8000/stream",
+    "countrycode": "US",
+    "tags": "chill,electronic,funk,garage,indie,jazz,metal,rock,surf"
+  },
+  {
+    "name": "99.1 KXKC",
+    "url": "https://14923.live.streamtheworld.com:443/KXKCFMAAC.aac",
+    "countrycode": "US",
+    "tags": "90s,country"
+  },
+  {
+    "name": "99.3 The Peach",
+    "url": "https://ice7.securenetsystems.net/KPCH",
+    "countrycode": "US",
+    "tags": "70s,80s,retro"
+  },
+  {
+    "name": "99.5 MAGIC",
+    "url": "http://22963.live.streamtheworld.com/KMGAFM_SC",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "99.5 The Word",
+    "url": "https://18423.live.streamtheworld.com:443/KGUFMAAC.aac",
+    "countrycode": "US",
+    "tags": "religious"
+  },
+  {
+    "name": "99.5 WZPL",
+    "url": "https://17643.live.streamtheworld.com:443/WZPLFMAAC.aac",
+    "countrycode": "US",
+    "tags": "pop,top 40"
+  },
+  {
+    "name": "99.7 Hank FM",
+    "url": "https://ice8.securenetsystems.net/KNAH",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "99.7 NOW (KMVQ-FM)",
+    "url": "https://bonneville.cdnstream1.com/2622_48.aac",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "99.9 The Hawk",
+    "url": "https://22213.live.streamtheworld.com:443/WODEFM_SC",
+    "countrycode": "US",
+    "tags": "classic rock,rock"
+  },
+  {
+    "name": "99X Atlanta",
+    "url": "https://18153.live.streamtheworld.com:443/WNNXFM.mp3",
+    "countrycode": "US",
+    "tags": "alternative"
+  },
+  {
+    "name": "99x Atlanta AAC",
+    "url": "https://14843.live.streamtheworld.com:443/WNNXFMAAC.aac",
+    "countrycode": "US",
+    "tags": "alternative"
+  },
+  {
+    "name": "_Radio Energy(USA)",
+    "url": "https://gmusto.radioca.st/mp3",
+    "countrycode": "US",
+    "tags": "2000s,70s,80s,90s,adult contemporary,adult hits,classic hits,classic italian pop,classic pop,evergreen,evergreens,hits,italian,italian pop,oldies,pop,top 40,top100,top40"
+  },
+  {
+    "name": "ABC 11",
+    "url": "https://content.uplynk.com/channel/ext/f05837c508c44712aa7129d531f7dbe6/wtvd_24x7_news.m3u8",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "ABC News Live",
+    "url": "https://content.uplynk.com/channel/3324f2467c414329b3b0cc5cd987b6be.m3u8",
+    "countrycode": "US",
+    "tags": "abc,news,国家台,新闻,综合"
+  },
+  {
+    "name": "ABC News Radio",
+    "url": "https://abcnews-streams.akamaized.net/hls/live/2024904/radiolive/master-96000.m3u8",
+    "countrycode": "US",
+    "tags": "abc news"
+  },
+  {
+    "name": "Abiding Radio Restream",
+    "url": "https://streams.abidingradio.com:7850/stream",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "Absolutely Gospel Radio",
+    "url": "https://das-edge16-live365-dal02.cdnstream.com/a79860",
+    "countrycode": "US",
+    "tags": "southern gospel"
+  },
+  {
+    "name": "Actualidad 1040",
+    "url": "https://ic.streann.com/actualidadam.ogg",
+    "countrycode": "US",
+    "tags": "news,talk"
+  },
+  {
+    "name": "Actualidad 1040 AM",
+    "url": "http://ic.streann.com:8000/actualidadam.ogg",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "Adagio.FM",
+    "url": "http://hi5.adagio.fm/;stream.mp3",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "Adult Hits",
+    "url": "https://ice1.streeemer.com:8020/radio.mp3",
+    "countrycode": "US",
+    "tags": "pop"
+  },
+  {
+    "name": "AFN 360 Global Country",
+    "url": "http://14923.live.streamtheworld.com:3690/AFN_CTY_SC",
+    "countrycode": "US",
+    "tags": "american forces network,country"
+  },
+  {
+    "name": "AFN 360 Global Fans",
+    "url": "http://22213.live.streamtheworld.com/AFN_FAN_SC",
+    "countrycode": "US",
+    "tags": "american forces network,sport"
+  },
+  {
+    "name": "AFN 360 Global Gravity",
+    "url": "http://24923.live.streamtheworld.com/AFN_GRV_SC",
+    "countrycode": "US",
+    "tags": "american forces network,club,urban"
+  },
+  {
+    "name": "AFN 360 Global Holiday",
+    "url": "http://22653.live.streamtheworld.com/AFN_SEA_SC",
+    "countrycode": "US",
+    "tags": "american forces network,global,holiday"
+  },
+  {
+    "name": "AFN 360 Global The Voice",
+    "url": "http://14943.live.streamtheworld.com/AFN_VCE_SC",
+    "countrycode": "US",
+    "tags": "american forces network,news,talk"
+  },
+  {
+    "name": "ah.fm",
+    "url": "https://fr.ah.fm/live",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "AHFM",
+    "url": "https://fr2.ah.fm/mobile",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "AHFM",
+    "url": "https://nl.ah.fm/live",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "AHFM",
+    "url": "https://us.ah.fm/mobile",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "Album Rock 540 WXYG",
+    "url": "https://ice5.securenetsystems.net/WXYG",
+    "countrycode": "US",
+    "tags": "classic rock"
+  },
+  {
+    "name": "Alex Jones - Infowars",
+    "url": "http://streams1.infowars.com/alexjonesshow-mp3",
+    "countrycode": "US",
+    "tags": "conspiracies,information,survivalism,talk"
+  },
+  {
+    "name": "Alfa Radio",
+    "url": "https://s7.voscast.com:9715/stream",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "Alice 107.7",
+    "url": "http://24873.live.streamtheworld.com/KLALFM_SC",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "All Blues Radio",
+    "url": "http://equinox.shoutca.st:8788/;",
+    "countrycode": "US",
+    "tags": "blues"
+  },
+  {
+    "name": "All Hit Remixes",
+    "url": "https://maggie.torontocast.com:9030/stream",
+    "countrycode": "US",
+    "tags": "dance,edm,electronic,mix,progressive"
+  },
+  {
+    "name": "Alt 101.5 - The Desert's Alternative",
+    "url": "https://ice9.securenetsystems.net/ALT1015",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "Alt 92.3",
+    "url": "https://18863.live.streamtheworld.com:443/WZRHFMAAC.aac",
+    "countrycode": "US",
+    "tags": "alternative"
+  },
+  {
+    "name": "Altitude Sports 92.5 FM",
+    "url": "https://24963.live.streamtheworld.com:443/KKSEFMAAC.aac",
+    "countrycode": "US",
+    "tags": "sports"
+  },
+  {
+    "name": "AM 1090 KAAY",
+    "url": "https://17803.live.streamtheworld.com:443/KAAYAMAAC.aac",
+    "countrycode": "US",
+    "tags": "religious"
+  },
+  {
+    "name": "AM 740 KVOR",
+    "url": "https://14613.live.streamtheworld.com:443/KVORAMAAC.aac",
+    "countrycode": "US",
+    "tags": "news,talk"
+  },
+  {
+    "name": "AM 790",
+    "url": "https://18063.live.streamtheworld.com:443/WPRVAMAAC.aac",
+    "countrycode": "US",
+    "tags": "business news"
+  },
+  {
+    "name": "Amazing Facts Radio",
+    "url": "https://stream.radio.co/sbdda28f12/listen",
+    "countrycode": "US",
+    "tags": "adventist,christian,gospel,religion"
+  },
+  {
+    "name": "AMBIANCE REGGAE",
+    "url": "https://streamingv2.shoutcast.com/Ambiance-Reggae",
+    "countrycode": "US",
+    "tags": "reggae"
+  },
+  {
+    "name": "American Council of the Blind",
+    "url": "http://stream.acbradio.org:8000/mainstream.mp3",
+    "countrycode": "US",
+    "tags": "radio for the print handicapped,radio reading service"
+  },
+  {
+    "name": "American Music Radio",
+    "url": "http://usa5.fastcast4u.com:2012/live",
+    "countrycode": "US",
+    "tags": "classic hits,hits,oldies,pop,top40"
+  },
+  {
+    "name": "American Road Radio",
+    "url": "https://c5.radioboss.fm:18224/stream",
+    "countrycode": "US",
+    "tags": "blues,country,rock"
+  },
+  {
+    "name": "Anerican Journal",
+    "url": "https://streams1.infowars.com/stream/3/",
+    "countrycode": "US",
+    "tags": "news talk"
+  },
+  {
+    "name": "Anet Sports",
+    "url": "https://radio.anetcomputers.com/listen/anet_sports/radio.mp3",
+    "countrycode": "US",
+    "tags": "sports talk"
+  },
+  {
+    "name": "Armstrong",
+    "url": "https://2.mystreaming.net:443/er/louisarmstrong/icecast.audio",
+    "countrycode": "US",
+    "tags": "jazz"
+  },
+  {
+    "name": "AZPM KUAT-FM Classical 90.5 (FLAC)",
+    "url": "https://hls.azpm.org/t-fmp4/FLAC/KUAT_FLAC.m3u8",
+    "countrycode": "US",
+    "tags": "classical"
+  },
+  {
+    "name": "B106.7",
+    "url": "https://15723.live.streamtheworld.com:443/WTCBFMAAC.aac",
+    "countrycode": "US",
+    "tags": "adult contemporary"
+  },
+  {
+    "name": "B93.3",
+    "url": "https://ais-sa1.streamon.fm/7249_48k.aac",
+    "countrycode": "US",
+    "tags": "adult contemporary"
+  },
+  {
+    "name": "B98.5 FM",
+    "url": "https://18243.live.streamtheworld.com:443/KURBFMAAC.aac",
+    "countrycode": "US",
+    "tags": "adult contemporary"
+  },
+  {
+    "name": "BackyardBend",
+    "url": "https://18433.live.streamtheworld.com/BYB_RADIO.mp3",
+    "countrycode": "US",
+    "tags": "blues,deep tracks,demos,folk,internet radio,live music,local radio,rare recordings,rock n‘ roll,soul"
+  },
+  {
+    "name": "Badlands Classic Rock (64 Bit)",
+    "url": "https://kathy.torontocast.com/Badlandsclassicrockmobile",
+    "countrycode": "US",
+    "tags": "rock"
+  },
+  {
+    "name": "Bananarang",
+    "url": "http://bananavision.tv:8000/bananarang.mp3",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "Bananavision",
+    "url": "http://bananavision.tv:8000/bananavision.mp3",
+    "countrycode": "US",
+    "tags": "talk,tv,variety"
+  },
+  {
+    "name": "Bananavision Brain",
+    "url": "http://bananavision.tv:8000/brain.mp3",
+    "countrycode": "US",
+    "tags": "documentary,educational,otr,tv"
+  },
+  {
+    "name": "Bananavision Educational",
+    "url": "http://bananavision.tv:8000/educational.mp3",
+    "countrycode": "US",
+    "tags": "educational,otr,tv"
+  },
+  {
+    "name": "Bananavision Star Trek",
+    "url": "http://bananavision.tv:8000/trekmobile.mp3",
+    "countrycode": "US",
+    "tags": "star trek,television,tv"
+  },
+  {
+    "name": "BananaVision Trek",
+    "url": "http://bananavision.tv:8000/trek.mp3",
+    "countrycode": "US",
+    "tags": "science fiction,tv"
+  },
+  {
+    "name": "BBN English",
+    "url": "https://audio-edge-cmc51.fra.h.radiomast.io/844b0a81-f4b9-485e-adaa-aab8d3ea9f7f",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "BBN Russian",
+    "url": "https://audio-edge-hy4wy.blr.d.radiomast.io/1f7e18dd-42dc-4869-9785-a9800456b9e3",
+    "countrycode": "US",
+    "tags": "online christian radio"
+  },
+  {
+    "name": "BBN Rádio",
+    "url": "https://audio-edge-3mayu.fra.h.radiomast.io/ec065d59-f358-48c9-a288-4efc797e5860",
+    "countrycode": "US",
+    "tags": "gospel"
+  },
+  {
+    "name": "BBN Spanish",
+    "url": "https://audio-edge-hy4wy.blr.d.radiomast.io/475ebed1-595e-4717-b888-64fe8fc6b09f",
+    "countrycode": "US",
+    "tags": "biblica,cristian"
+  },
+  {
+    "name": "Beat Fusion",
+    "url": "http://beats.seediffusion.cc:8005/live.mp3",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "BGMVibes",
+    "url": "https://radio.sutekihost.com/listen/bgmvibes/radio.mp3",
+    "countrycode": "US",
+    "tags": "edm,electric,jazz,lofi"
+  },
+  {
+    "name": "Biblischer Hörfunk German",
+    "url": "https://audio-edge-cmc51.fra.h.radiomast.io/79ce8dd0-c0e9-4443-b887-0fdc1617f8bc",
+    "countrycode": "US",
+    "tags": "bible,christian"
+  },
+  {
+    "name": "Big Dog 103.5",
+    "url": "https://ice66.securenetsystems.net/WUUF",
+    "countrycode": "US",
+    "tags": "country"
+  },
+  {
+    "name": "Big Dog Country",
+    "url": "https://sc2coolradio.maindigitalstream.com/ssl/WIFO",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "Bigfoot 99 Radio",
+    "url": "https://ice6.securenetsystems.net/KTGA",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "Bilingual Sounds HD3 88.5 fm",
+    "url": "https://stream.885fm.org/2",
+    "countrycode": "US",
+    "tags": "and great classic rock en espanol,edm,hip hop,indie pop,kcsn,sal soul,the latin alternative"
+  },
+  {
+    "name": "Blues Music Fan Radio",
+    "url": "http://ais-sa2.cdnstream1.com/1992_128.mp3",
+    "countrycode": "US",
+    "tags": "blues"
+  },
+  {
+    "name": "BNSF Railroad Radio Fargo",
+    "url": "https://broadcastify.cdnstream1.com/5829",
+    "countrycode": "US",
+    "tags": "railroad"
+  },
+  {
+    "name": "Boon-Biu Saelim",
+    "url": "https://audio-edge-qse4n.yyz.g.radiomast.io/844b0a81-f4b9-485e-adaa-aab8d3ea9f7f",
+    "countrycode": "US",
+    "tags": "christian,english"
+  },
+  {
+    "name": "BoostFM",
+    "url": "https://stream.studio247.io:8002/boostfm/;*.nsv",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "Bossa Beyond (Special)",
+    "url": "https://ice2.somafm.com/bossa-128-mp3",
+    "countrycode": "US",
+    "tags": "bossa nova,mpb,samba"
+  },
+  {
+    "name": "BOSSA BEYOND | SomaFM | AAC-HE 64kb",
+    "url": "https://ice2.somafm.com/bossa-64-aac",
+    "countrycode": "US",
+    "tags": "laid-back brazilian-style rhythms of bossa nova,samba and beyond,silky-smooth"
+  },
+  {
+    "name": "Boystown Live Dance Radio",
+    "url": "https://vip5.fastcast4u.com/proxy/sniadj22/stream",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "Brainrock",
+    "url": "https://das-edge11-live365-dal03.cdnstream.com/a97770",
+    "countrycode": "US",
+    "tags": "alternative rock,classic rock; alternative rock indie"
+  },
+  {
+    "name": "BTG Repeater System - Long Island NY",
+    "url": "http://live.monitorlongisland.com/gmrs-bridgecomm.mp3",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "BYU-Idaho KBYI 94.3",
+    "url": "https://radiostream.byui.edu/kbyi",
+    "countrycode": "US",
+    "tags": "university radio"
+  },
+  {
+    "name": "BYU-Idaho KBYR 91.5",
+    "url": "https://radiostream.byui.edu/kbyr",
+    "countrycode": "US",
+    "tags": "university radio"
+  },
+  {
+    "name": "C89.5",
+    "url": "http://knhc-ice.streamguys1.com:8080/live",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "Cafe Nashville",
+    "url": "https://a2.asurahosting.com/listen/cafe_nashville/radio.aac",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "Cajun Music Radio",
+    "url": "http://15113.live.streamtheworld.com/SAM07AAC007_SC",
+    "countrycode": "US",
+    "tags": "cajun"
+  },
+  {
+    "name": "Canaan SDA Radio",
+    "url": "https://cloudstream2032.conectarhosting.com/9866/stream",
+    "countrycode": "US",
+    "tags": "ccm,gospel"
+  },
+  {
+    "name": "Canada Radio Land",
+    "url": "https://sonic-ca.instainternet.com/8184/stream",
+    "countrycode": "US",
+    "tags": "canada"
+  },
+  {
+    "name": "Castle Blakk Radio",
+    "url": "https://das-edge11-live365-dal03.cdnstream.com/a10252",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "Cat Country 951",
+    "url": "http://18543.live.streamtheworld.com/KATCFM_SC",
+    "countrycode": "US",
+    "tags": "country"
+  },
+  {
+    "name": "Cat Country 98.7 (WYCT)",
+    "url": "https://adxc-live.streamguys1.com/catcountry987",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "CBN News",
+    "url": "https://bcovlive-a.akamaihd.net/re8d9f611ee4a490a9bb59e52db91414d/us-east-1/734546207001/playlist.m3u8",
+    "countrycode": "US",
+    "tags": "cbn,news,tv,新闻,电视,电视伴音"
+  },
+  {
+    "name": "CBS Sports 1430 AM",
+    "url": "https://18703.live.streamtheworld.com:443/WXNTAMAAC.aac",
+    "countrycode": "US",
+    "tags": "sports"
+  },
+  {
+    "name": "Cfaith Radio Network",
+    "url": "http://cressida.shoutca.st:8959/;",
+    "countrycode": "US",
+    "tags": "catholic,gospel"
+  },
+  {
+    "name": "Cheddar News",
+    "url": "http://cheddar.streamguys1.com/live-aac",
+    "countrycode": "US",
+    "tags": "news,news talk,political,politics,talk,world news"
+  },
+  {
+    "name": "Chicago Area NOAA Weather Radio KWO39 (162.55MHz)",
+    "url": "https://broadcastify.cdnstream1.com/32452",
+    "countrycode": "US",
+    "tags": "chicago weather radio station kwo-39 service lake,cook,dupage,illinois and lake & porter counties in indiana,weather"
+  },
+  {
+    "name": "Chicago Symphony Orchestra",
+    "url": "http://2.mystreaming.net:80/uber/crchicagosymphonyorchestra/icecast.audio",
+    "countrycode": "US",
+    "tags": "classical"
+  },
+  {
+    "name": "CHILLITS | SomaFM | AAC-HE 64kb",
+    "url": "https://ice6.somafm.com/chillits-64-aac",
+    "countrycode": "US",
+    "tags": "camping,chilling"
+  },
+  {
+    "name": "Christmas Hope (AAC+64)",
+    "url": "https://23093.live.streamtheworld.com:443/2CBA_CHRISTMASHOPEAAC.aac",
+    "countrycode": "US",
+    "tags": "christian,christmas music"
+  },
+  {
+    "name": "Christmas Lounge",
+    "url": "http://ice1.somafm.com/christmas-128-aac",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "Christmas Radio Live",
+    "url": "http://rosetta.shoutca.st:8232/stream",
+    "countrycode": "US",
+    "tags": "christmas music"
+  },
+  {
+    "name": "ChristmasRocks247",
+    "url": "https://radio.christmas247.rocks/listen/christmas247/320.mp3",
+    "countrycode": "US",
+    "tags": "christmas"
+  },
+  {
+    "name": "Circle TV",
+    "url": "https://circle-vizio.amagi.tv/playlist.m3u8",
+    "countrycode": "US",
+    "tags": "country music,music,tv,乡村音乐,电视,电视伴音,音乐"
+  },
+  {
+    "name": "CKBL 92.9 The Bull",
+    "url": "http://26353.live.streamtheworld.com/CKBLFMAAC_SC",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "Classic Alterrnative Village Radio.net",
+    "url": "https://free.rcast.net/67041",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "Classic Hits 103.3",
+    "url": "https://14553.live.streamtheworld.com:443/WRQQFMAAC.aac",
+    "countrycode": "US",
+    "tags": "classic hits"
+  },
+  {
+    "name": "Classic Hits 104.5 WJJK",
+    "url": "https://18153.live.streamtheworld.com:443/WJJKFMAAC.aac",
+    "countrycode": "US",
+    "tags": "classic hits"
+  },
+  {
+    "name": "Classic Hits 92.5 KVPI",
+    "url": "https://ice7.securenetsystems.net/KVPIFM",
+    "countrycode": "US",
+    "tags": "classic hits"
+  },
+  {
+    "name": "CLASSIC HITS RADIO 70 80 DiscoFunk ModernSoul Boogie",
+    "url": "https://radiopanther.radiolebowski.com/play",
+    "countrycode": "US",
+    "tags": "1970s,1980s,70's,70s,70s disco,80,80's,80s,classic hits"
+  },
+  {
+    "name": "CLASSIC OLDIES (MP3)",
+    "url": "http://das-edge16-live365-dal02.cdnstream.com/a48206",
+    "countrycode": "US",
+    "tags": "classic hits,decades,oldies"
+  },
+  {
+    "name": "Classic Rock Florida",
+    "url": "https://das-edge14-live365-dal02.cdnstream.com/a06375",
+    "countrycode": "US",
+    "tags": ""
+  },
+  {
+    "name": "Classical 95.9 WCRI",
+    "url": "https://wcri.streamguys1.com/live-mp3",
+    "countrycode": "US",
+    "tags": "classical"
+  },
+  {
+    "name": "Classical California KDFC",
+    "url": "https://24973.live.streamtheworld.com/KDFCFM_SC",
+    "countrycode": "US",
+    "tags": "classical"
+  },
+  {
+    "name": "Classical KUSC MP3 256",
+    "url": "https://24863.live.streamtheworld.com:443/KUSCMP256.mp3",
+    "countrycode": "US",
+    "tags": "classical,classical california,los angeles"
+  },
+  {
+    "name": "Classical WETA 90.9 FM",
+    "url": "https://22223.live.streamtheworld.com:443/WETAFM.mp3",
+    "countrycode": "US",
+    "tags": "classical"
+  },
+  {
+    "name": "CNN INT",
+    "url": "https://d30x5vsa85tvmd.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-7y561g9sa9uht/index.m3u8",
+    "countrycode": "US",
+    "tags": "cnn,news,国家台,新闻"
+  },
+  {
+    "name": "CNN Lite [audio]",
+    "url": "https://s3.amazonaws.com/cnn-assets/app-assets/cnn-lite/liteaudio.m3u8",
+    "countrycode": "US",
+    "tags": "news"
+  },
+  {
+    "name": "EXA FM: POP MUSIC in Spanish and English",
+    "url": "https://14553.live.streamtheworld.com:443/XHPSFMAAC.aac",
+    "countrycode": "US",
+    "tags": "contemporary hits,entertainment,music,news,pop,pop music,top 40"
+  },
+  {
+    "name": "NOTICIAS Y DEPORTES 1330 (Los Ángeles) - 1330 AM - KWKW - Lotus Communications - Los Ángeles, California, EUA",
+    "url": "https://16603.live.streamtheworld.com:443/KWKWAMAAC.aac",
+    "countrycode": "US",
+    "tags": "1330 am,américa,california,entretenimiento,español,estación,fm,hablada,local,local information,local news,local radio,local talk,los angeles,moi merino,norteamérica,noticias,noticias en español,noticias locales,noticias nacionales e internacionales,noticias y comentarios,noticias y deportes,noticieros,radio,radio hablada,tu liga radio,usa"
+  }
+]
