@@ -1,6 +1,7 @@
 -- Online Radio Player
-local RADIO_VERSION = "1.3.0"
+local RADIO_VERSION = "1.3.1"
 -- The 1.2.1 updater requires a three-part version in both this header and version.txt.
+local RELEASE_VERSION = "1.3"
 local DEFAULT_PAGE_SIZE = 500
 local MAX_PAGE_SIZE = 500
 require "import"
@@ -381,11 +382,11 @@ player.release()
 player = nil
 end
 end
-local function toggleLoadingState(isLoading, message)
+local function toggleLoadingState(isLoading, message, keepListVisible)
 if isLoading then
 tv_loading.setText(message or "Loading...")
 tv_loading.setVisibility(View.VISIBLE)
-lv_stations.setVisibility(View.GONE)
+lv_stations.setVisibility(keepListVisible and View.VISIBLE or View.GONE)
 else
 tv_loading.setVisibility(View.GONE)
 lv_stations.setVisibility(View.VISIBLE)
@@ -674,7 +675,7 @@ local function checkRadioUpdate(manual)
       if not radioDialogOpen then return end
       local builder = AlertDialog.Builder(service or activity or this)
       builder.setTitle("Update available")
-      builder.setMessage("Online Radio Player " .. visibleVersion .. " is available. Installed: " .. displayVersion(RADIO_VERSION) ..
+      builder.setMessage("Online Radio Player " .. visibleVersion .. " is available. Installed: " .. RELEASE_VERSION ..
         ".\n\nWhat's new\n" .. releaseNotes(visibleVersion, notesCode, notesBody))
       builder.setNegativeButton("Later", nil)
       builder.setPositiveButton("Update now", {onClick = fetchUpdate})
@@ -862,10 +863,12 @@ local function takeCombined(session)
   session.nextLive = session.nextLive + 1
   return live
 end
-local function showBrowseNav(visible, ready)
-  ll_browse_nav.setVisibility(visible and View.VISIBLE or View.GONE)
-  btn_prev_page.setEnabled(ready and browsePage > 0)
-  btn_next_page.setEnabled(ready and (browseHasMore or browseIncomplete))
+local function showBrowseNav(ready)
+  local canGoBack = ready and browsePage > 0
+  local canGoForward = ready and (browseHasMore or browseIncomplete)
+  ll_browse_nav.setVisibility((canGoBack or canGoForward) and View.VISIBLE or View.GONE)
+  btn_prev_page.setEnabled(canGoBack)
+  btn_next_page.setEnabled(canGoForward)
   btn_next_page.setText(browseIncomplete and "Continue loading" or "Next page")
   tv_page.setText("Page " .. (browsePage+1))
 end
@@ -953,7 +956,7 @@ if identity ~= browseKey or (browseSession and (browseSession.catalogue ~= commu
 end
 browseHasMore, browseIncomplete = false, false
 local browsable = view_mode == 0
-showBrowseNav(browsable, false)
+showBrowseNav(false)
 btn_category.setVisibility(browsable and View.VISIBLE or View.GONE)
 btn_country.setVisibility(browsable and View.VISIBLE or View.GONE)
 spin_sort.setVisibility(browsable and View.VISIBLE or View.GONE)
@@ -1024,7 +1027,7 @@ local function display()
     result[#result + 1] = session.combined[i]
   end
   browseHasMore = sort_idx ~= 6 and #session.combined >= pageStart + limit_val
-  showBrowseNav(true, true)
+  showBrowseNav(true)
   if #result == 0 then
     renderList({}, adapter)
     local msg = "No matching stations."
@@ -1037,6 +1040,8 @@ local function display()
     local msg = "Page " .. (browsePage + 1) .. ", " .. #result .. " stations"
     if session.offline then msg = msg .. ". Radio Browser unavailable." end
     renderList(result, adapter, not quiet and msg or nil)
+    if session.displayedPage ~= browsePage then lv_stations.setSelection(0) end
+    session.displayedPage = browsePage
   end
 end
 local maxBatches, batchSize = 12, math.max(limit_val, 100)
@@ -1079,7 +1084,7 @@ local function loadMore()
     -- Leave the cursor on this page if these batches were mostly duplicates.
     browseIncomplete = true
     display()
-    if #session.combined < pageStart then toggleLoadingState(true, "Still scanning for unique stations. Choose Continue loading.") end
+    if #session.combined < pageStart then toggleLoadingState(true, "Still scanning for unique stations. Choose Continue loading.", true) end
     return
   end
   maxBatches = maxBatches - 1
@@ -1362,6 +1367,21 @@ local adapter_view_mode = ArrayAdapter(this, android.R.layout.simple_spinner_ite
 adapter_view_mode.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
 local adapter_sort = ArrayAdapter(this, android.R.layout.simple_spinner_item, sort_mode_items)
 adapter_sort.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+local browseFooterLayout = {LinearLayout, orientation = "vertical", layout_width = "fill", layout_height = "wrap_content",
+{LinearLayout,
+id = "ll_browse_nav", orientation = "horizontal", layout_width = "fill", layout_height = "wrap_content", visibility = "gone",
+{Button, id = "btn_prev_page", text = "Previous page", layout_width = "0dp", layout_height = "wrap_content", layout_weight = 1,
+onClick = function() if browsePage > 0 then browsePage = browsePage - 1; reloadData(adapter, edt_search.getText().toString()) end end},
+{TextView, id = "tv_page", text = "Page 1", gravity = "center", layout_width = "wrap_content", layout_height = "wrap_content"},
+{Button, id = "btn_next_page", text = "Next page", layout_width = "0dp", layout_height = "wrap_content", layout_weight = 1,
+onClick = function()
+  if browseIncomplete or browseHasMore then
+    if not browseIncomplete then browsePage = browsePage + 1 end
+    reloadData(adapter, edt_search.getText().toString())
+  end
+end}
+}
+}
 local thinhLayout = {
 LinearLayout,
 orientation = LinearLayout.VERTICAL,
@@ -1400,19 +1420,6 @@ layout_width = "0dp",
 layout_height = "wrap_content",
 layout_weight = 1,
 }
-},
-{LinearLayout,
-id = "ll_browse_nav", orientation = "horizontal", layout_width = "fill", layout_height = "wrap_content", visibility = "gone",
-{Button, id = "btn_prev_page", text = "Previous page", layout_width = "0dp", layout_height = "wrap_content", layout_weight = 1,
-onClick = function() if browsePage > 0 then browsePage = browsePage - 1; reloadData(adapter, edt_search.getText().toString()) end end},
-{TextView, id = "tv_page", text = "Page 1", gravity = "center", layout_width = "wrap_content", layout_height = "wrap_content"},
-{Button, id = "btn_next_page", text = "Next page", layout_width = "0dp", layout_height = "wrap_content", layout_weight = 1,
-onClick = function()
-  if browseIncomplete or browseHasMore then
-    if not browseIncomplete then browsePage = browsePage + 1 end
-    reloadData(adapter, edt_search.getText().toString())
-  end
-end}
 },
 {LinearLayout,
 id = "ll_context_actions",
@@ -1487,7 +1494,6 @@ id = "lv_stations",
 layout_width = "fill",
 layout_height = "0dp",
 layout_weight = 1,
-adapter = adapter,
 },
 {LinearLayout,
 orientation = "horizontal",
@@ -1507,7 +1513,10 @@ end}
 }
 thinhdlg = LuaDialog(this)
 thinhdlg.setView(loadlayout(thinhLayout))
-thinhdlg.setTitle("Online Radio Player " .. displayVersion(RADIO_VERSION))
+-- Put the controls in the scrolling list after the station rows, before attaching its adapter.
+lv_stations.addFooterView(loadlayout(browseFooterLayout), nil, false)
+lv_stations.setAdapter(adapter)
+thinhdlg.setTitle("Online Radio Player " .. RELEASE_VERSION)
 local savedMode = prefs.getInt("view_mode", 0)
 if savedMode < 0 or savedMode > 3 then
   savedMode = 0 -- Migrate the former Community Stations selection.
@@ -1531,6 +1540,7 @@ end
 })
 lv_stations.setOnItemClickListener(AdapterView.OnItemClickListener{
 onItemClick = function(parent, view, position, id)
+if not station_list[position + 1] then return end
 current_station_index = position + 1
 showPlayerDialog()
 end
