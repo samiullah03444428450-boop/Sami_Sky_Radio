@@ -3022,5 +3022,12 @@
     "url": "https://16603.live.streamtheworld.com:443/KWKWAMAAC.aac",
     "countrycode": "US",
     "tags": "1330 am,américa,california,entretenimiento,español,estación,fm,hablada,local,local information,local news,local radio,local talk,los angeles,moi merino,norteamérica,noticias,noticias en español,noticias locales,noticias nacionales e internacionales,noticias y comentarios,noticias y deportes,noticieros,radio,radio hablada,tu liga radio,usa"
+  },
+  {
+    "name": "نئی صبح ویب ریڈیو",
+    "url": "https://nsradio.jvsn.net/radio/8000/radio.mp3",
+    "countrycode": "PK",
+    "tags": "talk",
+    "aliases": "Nai Subah Web Radio"
   }
 ]
