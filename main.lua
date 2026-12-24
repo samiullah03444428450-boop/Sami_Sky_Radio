@@ -1,9 +1,11 @@
 -- Online Radio Player
-local RADIO_VERSION = "1.2.1"
+local RADIO_VERSION = "1.3.0"
+-- The 1.2.1 updater requires a three-part version in both this header and version.txt.
+local DEFAULT_PAGE_SIZE = 500
+local MAX_PAGE_SIZE = 500
 require "import"
 import "android.widget.*"
 import "android.view.*"
-import "android.content.Intent"
 import "android.net.Uri"
 import "android.media.MediaPlayer"
 import "java.util.Locale"
@@ -404,7 +406,6 @@ end
 -- Empty keeps network features disabled without affecting Radio Browser or local data.
 local RADIO_REPO = "samiullah03444428450-boop/Sami_Sky_Radio"
 local RADIO_ROOT = RADIO_REPO ~= "" and ("https://raw.githubusercontent.com/" .. RADIO_REPO .. "/main/") or nil
-local RADIO_PAGE = RADIO_REPO ~= "" and ("https://github.com/" .. RADIO_REPO) or nil
 local COMMUNITY_INTERVAL = 30 * 60 * 1000
 local COMMUNITY_CACHE = "radio_community_stations_v1"
 local MAX_CATALOGUE_BYTES = 2 * 1024 * 1024
@@ -412,7 +413,7 @@ local MAX_UPDATE_BYTES = 512 * 1024
 local community = {stations = {}, state = "never", busy = false}
 local radioDialogOpen = false
 local radioHandler = Handler()
-local communityTick, updateTick, updateDialog, updateBusy
+local communityTick, updateTick, updateDialog, updateBusy, updateUserNotice
 local updateHandler = Handler(Looper.getMainLooper())
 local runningScript = debug and debug.getinfo and debug.getinfo(1, "S").source or ""
 local function trim(s)
@@ -420,16 +421,6 @@ local function trim(s)
 end
 local function radioToast(s)
   Toast.makeText(this, s, Toast.LENGTH_LONG).show()
-end
-local function openRadioPage(url)
-  if not url then radioToast("The radio project is not published yet.") return end
-  local ok = pcall(function()
-    local intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    local context = service or this
-    context.startActivity(intent)
-  end)
-  if not ok then radioToast("Could not open the browser.") end
 end
 local function stationUrl(raw)
   if type(raw) ~= "string" or #raw > 2048 then return nil end
@@ -520,8 +511,18 @@ local function versionParts(raw)
   if type(raw) ~= "string" or #raw > 32 then return nil end
   local text = trim(raw)
   local a, b, c = text:match("^(%d+)%.(%d+)%.(%d+)$")
+  if not a then
+    a, b = text:match("^(%d+)%.(%d+)$")
+    c = "0"
+  end
   if not a or #a > 5 or #b > 5 or #c > 5 then return nil end
   return {tonumber(a), tonumber(b), tonumber(c)}, text
+end
+local function displayVersion(version)
+  local parts = versionParts(version)
+  if not parts then return version end
+  local base = parts[1] .. "." .. parts[2]
+  return parts[3] == 0 and base or (base .. "." .. parts[3])
 end
 local function isNewVersion(candidate, baseline)
   local a, b = versionParts(candidate), versionParts(baseline)
@@ -610,19 +611,29 @@ local function checkRadioUpdate(manual)
     if manual then radioToast("The radio update channel is not published yet.") end
     return
   end
-  if not radioDialogOpen or updateDialog or updateBusy then return end
-  updateBusy = true
+  if not radioDialogOpen or updateDialog then return end
+  if updateBusy then
+    if manual then updateUserNotice = true end
+    return
+  end
+  updateBusy, updateUserNotice = true, manual
   updateGet(RADIO_ROOT .. "version.txt", 8000, function(code, body)
+    local notify = updateUserNotice
+    updateUserNotice = false
     if not radioDialogOpen then updateBusy = false; return end
     local parts, online = versionParts(body)
     if code ~= 200 or not parts then
       updateBusy = false
-      if manual then radioToast("Could not check for plugin updates.") end
+      if notify then radioToast("Could not check for plugin updates.") end
       return
     end
     if not isNewVersion(online, RADIO_VERSION) then
       updateBusy = false
-      if manual then radioToast("You're on the latest available version (" .. RADIO_VERSION .. ").") end
+      if notify then
+        local message = "You are already using the latest version"
+        radioToast(message)
+        speakText(message)
+      end
       return
     end
     local function fetchUpdate(dialog)
@@ -652,19 +663,19 @@ local function checkRadioUpdate(manual)
           failed.setTitle("Update failed")
           failed.setMessage("Your current plugin was kept. Try Check updates again, or import the .ppk from Downloads.")
           failed.setPositiveButton("OK", nil)
-          failed.setNeutralButton("Downloads", {onClick = function() openRadioPage(RADIO_PAGE .. "/releases") end})
           showRadioUpdateDialog(failed, true)
         end
       end)
     end
-    local notesUrl = "https://api.github.com/repos/" .. RADIO_REPO .. "/releases/tags/v" .. online
+    local visibleVersion = displayVersion(online)
+    local notesUrl = "https://api.github.com/repos/" .. RADIO_REPO .. "/releases/tags/v" .. visibleVersion
     updateGet(notesUrl, 3000, function(notesCode, notesBody)
       updateBusy = false
       if not radioDialogOpen then return end
       local builder = AlertDialog.Builder(service or activity or this)
       builder.setTitle("Update available")
-      builder.setMessage("Online Radio Player " .. online .. " is available. Installed: " .. RADIO_VERSION ..
-        ".\n\nWhat's new\n" .. releaseNotes(online, notesCode, notesBody))
+      builder.setMessage("Online Radio Player " .. visibleVersion .. " is available. Installed: " .. displayVersion(RADIO_VERSION) ..
+        ".\n\nWhat's new\n" .. releaseNotes(visibleVersion, notesCode, notesBody))
       builder.setNegativeButton("Later", nil)
       builder.setPositiveButton("Update now", {onClick = fetchUpdate})
       showRadioUpdateDialog(builder, true)
@@ -674,8 +685,8 @@ end
 
 local function getLimitValue()
 local val = edt_limit.getText().toString()
-local count = tonumber(val) or 100
-return math.max(1, math.min(200, math.floor(count)))
+local count = tonumber(val) or DEFAULT_PAGE_SIZE
+return math.max(1, math.min(MAX_PAGE_SIZE, math.floor(count)))
 end
 local function showAddManualDialog(adapter)
 local addLayout = {
@@ -947,7 +958,6 @@ btn_category.setVisibility(browsable and View.VISIBLE or View.GONE)
 btn_country.setVisibility(browsable and View.VISIBLE or View.GONE)
 spin_sort.setVisibility(browsable and View.VISIBLE or View.GONE)
 btn_refresh_shared.setVisibility(browsable and View.VISIBLE or View.GONE)
-btn_submit_shared.setVisibility(browsable and View.VISIBLE or View.GONE)
 if browsable then
 ll_context_actions.setVisibility(View.VISIBLE)
 btn_clear_history.setVisibility(View.GONE)
@@ -1376,7 +1386,7 @@ layout_marginTop = "5dp",
 {EditText,
 id = "edt_limit",
 hint = "Page size",
-text = "100",
+text = tostring(DEFAULT_PAGE_SIZE),
 inputType = InputType.TYPE_CLASS_NUMBER,
 layout_width = "wrap_content",
 layout_height = "wrap_content",
@@ -1460,10 +1470,7 @@ onClick = function()
   browseSession, browsePage = nil, 0
   reloadData(adapter, edt_search.getText().toString())
   if refreshShared then refreshShared(true) end
-end},
-{Button, id = "btn_submit_shared", text = "Suggest a station",
-layout_width = "0dp", layout_height = "wrap_content", layout_weight = 1, visibility = "gone",
-onClick = function() openRadioPage(RADIO_PAGE and (RADIO_PAGE .. "/issues/new?title=Station%20suggestion&body=Station%20name%3A%20%0ALive%20stream%20URL%3A%20%0AOptional%20country%20code%3A%20")) end}
+end}
 },
 {TextView,
 id = "tv_loading",
@@ -1500,7 +1507,7 @@ end}
 }
 thinhdlg = LuaDialog(this)
 thinhdlg.setView(loadlayout(thinhLayout))
-thinhdlg.setTitle("Online Radio Player " .. RADIO_VERSION)
+thinhdlg.setTitle("Online Radio Player " .. displayVersion(RADIO_VERSION))
 local savedMode = prefs.getInt("view_mode", 0)
 if savedMode < 0 or savedMode > 3 then
   savedMode = 0 -- Migrate the former Community Stations selection.
