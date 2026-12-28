@@ -1,7 +1,7 @@
 -- Online Radio Player
-local RADIO_VERSION = "1.4.0"
+local RADIO_VERSION = "1.5.0"
 -- Keep the three-part updater counter for older installed versions.
-local RELEASE_VERSION = "1.4"
+local RELEASE_VERSION = "1.5"
 local STATIONS_PER_PAGE = 100
 local STATION_BATCH_SIZE = 50
 require "import"
