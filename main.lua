@@ -1,7 +1,7 @@
 -- Online Radio Player
-local RADIO_VERSION = "1.5.0"
+local RADIO_VERSION = "1.6.0"
 -- Keep the three-part updater counter for older installed versions.
-local RELEASE_VERSION = "1.5"
+local RELEASE_VERSION = "1.6"
 local STATIONS_PER_PAGE = 100
 local STATION_BATCH_SIZE = 50
 require "import"
@@ -20,6 +20,7 @@ import "android.content.DialogInterface"
 import "android.widget.AdapterView"
 import "java.net.URLEncoder"
 import "java.util.HashMap"
+import "android.content.ClipData"
 local cjson = require "cjson"
 local prefs = this.getSharedPreferences("RadioAppPrefs", 0)
 local editor = prefs.edit()
@@ -344,6 +345,348 @@ if v.url == url then return i end
 end
 return false
 end
+local pins = {list = {}, dead = {
+  "http://13.bteradio.com:9090/THEBUCK",
+  "http://14923.live.streamtheworld.com:3690/AFN_CTY_SC",
+  "http://14943.live.streamtheworld.com/AFN_VCE_SC",
+  "http://15113.live.streamtheworld.com/SAM07AAC007_SC",
+  "http://15723.live.streamtheworld.com:3690/WONEFMAAC_SC",
+  "http://17643.live.streamtheworld.com:80/WPBBFMAACHI.aac",
+  "http://17793.live.streamtheworld.com/AFN_GRV_SC",
+  "http://22213.live.streamtheworld.com/AFN_FAN_SC",
+  "http://22653.live.streamtheworld.com/AFN_SEA_SC",
+  "http://22713.live.streamtheworld.com:80/SUNO917_SC",
+  "http://24923.live.streamtheworld.com/AFN_GRV_SC",
+  "http://26353.live.streamtheworld.com/CKBLFMAAC_SC",
+  "http://air.pc.cdn.bitgravity.com/air/live/pbaudio012/playlist.m3u8",
+  "http://air.pc.cdn.bitgravity.com/air/live/pbaudio138/playlist.m3u8",
+  "http://air.pc.cdn.bitgravity.com/air/live/pbaudio155/playlist.m3u8",
+  "http://ais-sa2.cdnstream1.com/1992_128.mp3",
+  "http://beats.seediffusion.cc:8005/live.mp3",
+  "http://cc.vmakerhost.com:8147/stream",
+  "http://cheddar.streamguys1.com/live-aac",
+  "http://comet.shoutca.st:8074/",
+  "http://cressida.shoutca.st:8959/;",
+  "http://edge-audio-03-gos2.sharp-stream.com/khushkhabri.mp3",
+  "http://equinox.shoutca.st:8788/;",
+  "http://eu1.reliastream.com:7103/stream",
+  "http://hestia.cdnstream.com/1528_128",
+  "http://hi5.1980s.fm/;stream.mp3",
+  "http://hi5.adagio.fm/;stream.mp3",
+  "http://hoth.alonhosting.com:1100/;",
+  "http://ic.streann.com:8000/actualidadam.ogg",
+  "http://icecast.klbp.org:8000/stream",
+  "http://live.monitorlongisland.com/gmrs-bridgecomm.mp3",
+  "http://main.weefmgrenada.com:5032/",
+  "http://media-ice.radiodns.ru/humour.m3u8",
+  "http://media-ice.radiodns.ru/romantika.m3u8",
+  "http://ohmi-design.com:8170/;",
+  "http://old.sgpc.net/hukumnama/jpeg%20hukamnama/katha.mp3",
+  "http://onair.dancewave.online:8080/dance.aac",
+  "http://peridot.streamguys.com:7150/Tarana.aac",
+  "http://philae.shoutca.st:8640/naat",
+  "http://radioe.dns.osho.com:8348/live",
+  "http://radiopadmabd.radioca.st:9109/radiopadma",
+  "http://radyobozcaada.canliyayinda.com:4000/stream",
+  "http://rosetta.shoutca.st:8232/stream",
+  "http://s0.cdn1.iranseda.ir:1935/liveedge/radio-monasebati/chunklist_w38298230.m3u8",
+  "http://s0.cdn1.iranseda.ir:1935/liveedge/radio-salamat/chunklist_w902576092.m3u8",
+  "http://s0.cdn1.iranseda.ir:1935/liveedge/radio-talavat/chunklist_w2140215930.m3u8",
+  "http://s0.cdn1.iranseda.ir:1935/liveedgeprovincial/radio-booshehr/playlist.m3u8",
+  "http://s0.cdn1.iranseda.ir:1935/liveedgeprovincial/radio-esfahan/playlist.m3u8",
+  "http://s0.cdn1.iranseda.ir:1935/liveedgeprovincial/radio-fars/playlist.m3u8",
+  "http://s0.cdn1.iranseda.ir:1935/liveedgeprovincial/radio-hormozgan/playlist.m3u8",
+  "http://s0.cdn1.iranseda.ir:1935/liveedgeprovincial/radio-khoozestan/playlist.m3u8",
+  "http://s0.cdn1.iranseda.ir:1935/liveedgeprovincial/radio-mazandaran/playlist.m3u8",
+  "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-eghtesad/playlist.m3u8",
+  "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-english/chunklist_w1656473412.m3u8",
+  "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-farhang/playlist.m3u8",
+  "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-goftego/chunklist_w755519715.m3u8",
+  "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-iran/playlist.m3u8",
+  "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-javan/playlist.m3u8",
+  "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-maaref/chunklist_w315273789.m3u8",
+  "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-nama-ava/playlist.m3u8",
+  "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-namayesh/playlist.m3u8",
+  "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-payam/playlist.m3u8",
+  "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-quran/chunklist_w847745462.m3u8",
+  "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-saba/playlist.m3u8",
+  "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-tehran/playlist.m3u8",
+  "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-varzesh/playlist.m3u8",
+  "http://s1.cdn1.iranseda.ir:1935/liveedge/radio-ziarat/chunklist_w2134049895.m3u8",
+  "http://s1.cdn2.iranseda.ir:1935/liveedge/radio-quran/chunklist_w1668184178.m3u8",
+  "http://s47.myradiostream.com:12804/listen.m4a",
+  "http://s6.myradiostream.com:15054/",
+  "http://s9.voscast.com:7402/",
+  "http://stream.acbradio.org:8000/mainstream.mp3",
+  "http://stream.bnr.bg:8011/horizont.aac",
+  "http://stream3.hndt.com/now/8bplFuwp/playlist.m3u8",
+  "http://streamingp.shoutcast.com/JamendoLounge",
+  "http://uk1.streamingpulse.com:7028/stream",
+  "http://usa5.fastcast4u.com:2012/live",
+  "http://velocitynetdsl.com:8000/dtrs",
+  "http://vladfm.ru:8000/ara",
+  "https://14553.live.streamtheworld.com:443/XHTO_FMAAC.aac",
+  "https://14613.live.streamtheworld.com:443/RADIO_OLIVE_RETRO_S03_SC",
+  "https://14613.live.streamtheworld.com:443/RADIO_SUNO_MELODY_S06.mp3",
+  "https://14613.live.streamtheworld.com:443/RADIO_SUNO_TAMIL_S01.mp3",
+  "https://14923.live.streamtheworld.com:443/KCALFMAAC.aac",
+  "https://14943.live.streamtheworld.com:443/KJKEFMAAC.aac",
+  "https://14983.live.streamtheworld.com:443/RADIO_OLIVE_CLUB_S04AAC.aac",
+  "https://14983.live.streamtheworld.com:443/RADIO_SUNO_MELODY_S06.mp3",
+  "https://15693.live.streamtheworld.com:443/KRVFFMAAC.aac",
+  "https://18003.live.streamtheworld.com:443/XLTNFM_SC",
+  "https://18163.live.streamtheworld.com:443/WNWVFMAAC_SC",
+  "https://18243.live.streamtheworld.com:443/KEBCAMAAC.aac",
+  "https://18423.live.streamtheworld.com:443/KGUFMAAC.aac",
+  "https://18433.live.streamtheworld.com/BYB_RADIO.mp3",
+  "https://22223.live.streamtheworld.com:443/WETAFM.mp3",
+  "https://22533.live.streamtheworld.com:443/SUNO917_SC",
+  "https://22603.live.streamtheworld.com:443/SUNO917_SC",
+  "https://22673.live.streamtheworld.com:443/SUNO917_SC",
+  "https://23623.live.streamtheworld.com:443/OLIVE1063.mp3",
+  "https://24973.live.streamtheworld.com/KDFCFM_SC",
+  "https://a2.asurahosting.com/listen/cafe_nashville/radio.aac",
+  "https://adxc-live.streamguys1.com/catcountry987",
+  "https://ahlalqaseedfm-radio.mbc.net/ahlalqaseedfm-radio.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio013/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio016/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio017/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio019/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio036/chunklist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio037/chunklist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio041/chunklist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio041/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio044/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio045/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio052/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio059/chunklist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio068/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio070/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio075/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio076/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio082/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio083/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio087/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio090/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio102/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio109/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio110/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio134/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio135/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio136/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio137/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio138/chunklist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio143/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio150/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio154/chunklist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio173/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio174/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio176/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio177/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio192/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio194/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio203/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio212/chunklist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio212/playlist.m3u8",
+  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio215/playlist.m3u8",
+  "https://airtime.salafwayfm.ly/",
+  "https://ais-sa1.streamon.fm/7052_32k.aac",
+  "https://ais-sa1.streamon.fm/7225_48k.aac",
+  "https://ais-sa1.streamon.fm/7249_48k.aac",
+  "https://ais-sa1.streamon.fm/7281_64k.aac",
+  "https://audio-edge-hy4wy.blr.d.radiomast.io/1f7e18dd-42dc-4869-9785-a9800456b9e3",
+  "https://audio-edge-hy4wy.blr.d.radiomast.io/475ebed1-595e-4717-b888-64fe8fc6b09f",
+  "https://azura.shoutca.st/radio/8200/radio.mp3",
+  "https://bcovlive-a.akamaihd.net/re8d9f611ee4a490a9bb59e52db91414d/us-east-1/734546207001/playlist.m3u8",
+  "https://bollyvibes.radioca.st/stream",
+  "https://bonneville.cdnstream1.com/2622_48.aac",
+  "https://bonneville.cdnstream1.com/2624_48.aac",
+  "https://broadcastify.cdnstream1.com/32452",
+  "https://broadcastify.cdnstream1.com/5829",
+  "https://bud.streampanel.net:6257/stream",
+  "https://c5.radioboss.fm:18224/stream",
+  "https://cast1.torontocast.com:1335/stream",
+  "https://cast5.asurahosting.com/proxy/spooler/stream",
+  "https://cdn.voscast.com/resources/?key=4e1e2d7ac97ea7ad9493c529df2ab16c&c=wmp",
+  "https://circle-vizio.amagi.tv/playlist.m3u8",
+  "https://content.uplynk.com/channel/3324f2467c414329b3b0cc5cd987b6be.m3u8",
+  "https://content.uplynk.com/channel/ext/f05837c508c44712aa7129d531f7dbe6/wtvd_24x7_news.m3u8",
+  "https://cp11.serverse.com/proxy/skyradio/stream",
+  "https://crystalout.surfernetwork.com:8001/WNOV-AM_MP3",
+  "https://d30x5vsa85tvmd.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-7y561g9sa9uht/index.m3u8",
+  "https://das-edge11-live365-dal03.cdnstream.com/a10252",
+  "https://das-edge11-live365-dal03.cdnstream.com/a97770",
+  "https://das-edge16-live365-dal02.cdnstream.com/a79860",
+  "https://dc1.serverse.com/proxy/hoj1/stream",
+  "https://dc1.serverse.com/proxy/hoj2/stream",
+  "https://dc1.serverse.com/proxy/hoj3/stream",
+  "https://dc1.serverse.com/proxy/hoj4/stream",
+  "https://dc1.serverse.com/proxy/hoj5/stream",
+  "https://dc1.serverse.com/proxy/hojafrican/stream",
+  "https://dc1.serverse.com/proxy/hojbengali/stream",
+  "https://dc1.serverse.com/proxy/hojbible/stream",
+  "https://dc1.serverse.com/proxy/hojchinese/stream",
+  "https://dc1.serverse.com/proxy/hojendtime/stream",
+  "https://dc1.serverse.com/proxy/hojenglish/stream",
+  "https://dc1.serverse.com/proxy/hojfrenc/stream",
+  "https://dc1.serverse.com/proxy/hojgujarati/stream",
+  "https://dc1.serverse.com/proxy/hojhebrew/stream",
+  "https://dc1.serverse.com/proxy/hojhindi/stream",
+  "https://dc1.serverse.com/proxy/hojkannada/stream",
+  "https://dc1.serverse.com/proxy/hojkids/stream",
+  "https://dc1.serverse.com/proxy/hojkonkani/stream",
+  "https://dc1.serverse.com/proxy/hojmalayalam/stream",
+  "https://dc1.serverse.com/proxy/hojmanipuri/stream",
+  "https://dc1.serverse.com/proxy/hojmarathi/stream",
+  "https://dc1.serverse.com/proxy/hojmizo/stream",
+  "https://dc1.serverse.com/proxy/hojnepali/stream",
+  "https://dc1.serverse.com/proxy/hojoriya/stream",
+  "https://dc1.serverse.com/proxy/hojpunjabi/stream",
+  "https://dc1.serverse.com/proxy/hojtamil/stream",
+  "https://dc1.serverse.com/proxy/hojtelugu/stream",
+  "https://dc1.serverse.com/proxy/hojurdu/stream",
+  "https://devaprasannam-a9media.radioca.st/stream",
+  "https://eu10.fastcast4u.com/clubfmuae",
+  "https://eu8.fastcast4u.com/proxy/itsmajidshabbir/stream/;",
+  "https://fm.radio882.com/radio/8010/tamil.mp3",
+  "https://free.rcast.net/67041",
+  "https://free.rcast.net/68750",
+  "https://gmusto.radioca.st/mp3",
+  "https://hls.azpm.org/t-fmp4/FLAC/KUAT_FLAC.m3u8",
+  "https://hts06.brascast.com:10182/live",
+  "https://ic.streann.com/actualidadam.ogg",
+  "https://ic6.101.ru:8000/stream/pro/aac/64/163",
+  "https://ice1.streeemer.com:8020/radio.mp3",
+  "https://ice23.securenetsystems.net/KSAM",
+  "https://ice41.securenetsystems.net/KQFN",
+  "https://ice7.securenetsystems.net/KPCH",
+  "https://ice7.securenetsystems.net/KVPIFM",
+  "https://iceant.eclipse-streaming.co.za:8443/TWR-music.mp3",
+  "https://kathy.torontocast.com/Badlandsclassicrockmobile",
+  "https://kncjstream.com:8443/live",
+  "https://l3.itworkscdn.net/asharqradioalive/asharqradioa/icecast.audio",
+  "https://lakshyapar.getstreamhosting.com:8100/stream",
+  "https://live.cmr24.net/CMR/CMR-MQ/icecast.audio",
+  "https://live.cmr24.net/CMR/Desi_Music-MQ/icecast.audio",
+  "https://live.cmr24.net/CMR/TamilHD-HQ/icecast.audio",
+  "https://live.cmr24.net/CMR/TamilHD-MQ/icecast.audio",
+  "https://live.radiospinner.com/tmsphrcbrks-96",
+  "https://liveradio.lexiconcpl.com:8443/radiobindaas.mp3",
+  "https://maggie.torontocast.com:9030/stream",
+  "https://mehramedia.in:3021/;",
+  "https://mhariraa.radioca.st/stream",
+  "https://moodfm-radio.mbc.net/moodfm-radio.m3u8",
+  "https://mwc.streamguys1.com/wnfl-aac",
+  "https://my4.radiolize.com/radio/8110/radio.mp3",
+  "https://nwm.streamguys1.com/ktis-fm-1",
+  "https://onair.punnagairadio.com/punnagairadiohd/stream",
+  "https://orbit.citrus3.com:8256/stream",
+  "https://ott.livelegitpro.in/pusa/sudarshantv/tracks-a1/index.fmp4.m3u8",
+  "https://ovps1.ulcast.com:8010/1",
+  "https://peridot.streamguys1.com:7150/RFTwo",
+  "https://peridot.streamguys1.com:7150/Tarana.aac",
+  "https://playerservices.streamtheworld.com/api/livestream-redirect/HYD_ENG_ESTAAC.aac",
+  "https://playerservices.streamtheworld.com/api/livestream-redirect/HYD_ENG_PSTAAC.aac",
+  "https://playerservices.streamtheworld.com/api/livestream-redirect/HYD_TEL_ESTAAC.aac",
+  "https://playerservices.streamtheworld.com/api/livestream-redirect/HYD_TEL_PSTAAC.aac",
+  "https://poclive-indiatvnews.akamaized.net/hlslive/Admin/px0219297/live/digital/chunklist_0.m3u8",
+  "https://prod-100-24-6-34.amperwave.net/longisland-wbazfmaac-ibc1",
+  "https://prod-3-238-155-54.amperwave.net/townsquare-wshkfmaac-ibc3",
+  "https://prod-44-204-250-83.amperwave.net/townsquare-krnafmaac-hlsc3.m3u8",
+  "https://prod-54-162-171-6.amperwave.net/press-wwzyfmaac-hlsc1.m3u8/",
+  "https://qp-pldt-live-grp-05-prod.akamaized.net/out/u/radyo5_qp.m3u8",
+  "https://quraanfm-radio.mbc.net/quraanfm-radio.m3u8",
+  "https://qurango.net/radio/mohammed_ayyub",
+  "https://radio.anetcomputers.com/listen/anet_sports/radio.mp3",
+  "https://radio.christmas247.rocks/listen/christmas247/320.mp3",
+  "https://radio.oznowradio.com.au:8443/oznow",
+  "https://radio.sutekihost.com/listen/bgmvibes/radio.mp3",
+  "https://radiodhaakad.com:8000/live",
+  "https://radiopetti.out.airtime.pro/radiopetti_a",
+  "https://s3.amazonaws.com/cnn-assets/app-assets/cnn-lite/liteaudio.m3u8",
+  "https://s3.radio.co/s04c274fc8/listen",
+  "https://s4.cdn3.iranseda.ir/liveedgeprovincial/radio-kordestan/playlist.m3u8",
+  "https://s4.voscast.com:8735/stream",
+  "https://s6.citrus3.com:8396/stream",
+  "https://s6.myradiostream.com/:15054/;",
+  "https://schedule.radiolemonlive.com:7443/listen/radio_lemon_live_bangalore/live",
+  "https://schedule.radiolemonlive.com:7443/radio/8000/live",
+  "https://server6.radio-streams.net:18048/stream",
+  "https://shripadradio.radioca.st/",
+  "https://sonic-ca.instainternet.com/8184/stream",
+  "https://sonic.onlineaudience.co.uk/8114/stream",
+  "https://sonic.onlineaudience.co.uk/8140/stream",
+  "https://sp.radiotamilonline.com/8006/stream",
+  "https://spserver.sscast2u.in/8166/stream",
+  "https://spserver.sscast2u.in/dindigulcityfm/stream",
+  "https://spserver.sscast2u.in/isaitamilfm/stream",
+  "https://spserver.sscast2u.in/kodaiaruvifm/stream",
+  "https://spserver.sscast2u.in/madhuramradio/stream",
+  "https://spserver.sscast2u.in/melurragamfm/stream",
+  "https://spserver.sscast2u.in/valasaivanoli/stream",
+  "https://stream.42netmedia.com:8443/sc_gyor1",
+  "https://stream.885fm.org/2",
+  "https://stream.gmanews.tv/ioslive/livestream/playlist.m3u8",
+  "https://stream.justneed.in:2087/listen/radio_dunia/radio.mp3",
+  "https://stream.radio.co/sbdda28f12/listen",
+  "https://stream.studio247.io:8002/boostfm/;*.nsv",
+  "https://stream.vovmedia.vn/vov5",
+  "https://stream.zeno.fm/4g65yz9gg0quv",
+  "https://stream.zeno.fm/d4aec85tn2zuv",
+  "https://stream.zeno.fm/s96ccqggr2zuv",
+  "https://stream.zeno.fm/tn1b0xxr6x8uv",
+  "https://stream.zeno.fm/uh4cw60df18uv",
+  "https://stream.zeno.fm/urwuvrz28gtuv",
+  "https://stream.zeno.fm/wvgdx4th644uv",
+  "https://stream.zenolive.com/xh2e8vsz1uquv",
+  "https://streaming.radio.co/s10390b639/listen",
+  "https://streaming.radiojat.rs/love.mp3",
+  "https://streaming.shoutcast.com/100-hip-hop-and-rnb-fm",
+  "https://streamingv2.shoutcast.com/Ambiance-Reggae",
+  "https://streams.abidingradio.com:7850/stream",
+  "https://streams1.infowars.com/stream/3/",
+  "https://svs.itworkscdn.net/asharqradioalive/asharqradioa/playlist.m3u8",
+  "https://thaalam.out.airtime.pro/thaalam_b",
+  "https://unlimited2-ar.dps.live/cnn-ar/aac/icecast.audio",
+  "https://usa15.fastcast4u.com/proxy/radiomall/stream",
+  "https://vip5.fastcast4u.com/proxy/sniadj22/stream",
+  "https://wanasahfm-radio.mbc.net/wanasahfm-radio.m3u8",
+  "https://wanasahfm-radio.mbc.net/wanasahfm-radio_1.m3u8",
+  "https://webradio.tda.dz/Chaine3_64K.mp3",
+  "https://www.streamvortex.com:8444/s/11030",
+  "https://zbir.out.airtime.pro/zbir_a",
+  "https://whmsonic.radio.gov.pk:7000/Dikhan",
+}}
+function pins.load()
+  local ok, data = pcall(cjson.decode, prefs.getString("pinned", "[]"))
+  pins.list = ok and type(data) == "table" and data or {}
+end
+function pins.index(url)
+  for i, v in ipairs(pins.list) do
+    if v.url == url then return i end
+  end
+  return false
+end
+function pins.toggle(station)
+  local i = pins.index(station.url)
+  if i then
+    table.remove(pins.list, i)
+  else
+    table.insert(pins.list, 1, {name = station.name, url = station.url,
+      countrycode = station.countrycode or "", tags = station.tags or ""})
+  end
+  editor.putString("pinned", cjson.encode(pins.list))
+  editor.apply()
+  return not i
+end
+function pins.first(list)
+  local top, rest = {}, {}
+  for _, v in ipairs(list) do
+    if pins.index(v.url) then top[#top + 1] = v else rest[#rest + 1] = v end
+  end
+  for _, v in ipairs(rest) do top[#top + 1] = v end
+  return top
+end
 local function loadHistory()
 local hist_json = prefs.getString("history", "[]")
 history_list = cjson.decode(hist_json)
@@ -399,7 +742,7 @@ navRows = navigation or {}
 adapter.setNotifyOnChange(false)
 adapter.clear()
 for i=1, #data do
-adapter.add(data[i].name)
+adapter.add(pins.index(data[i].url) and ("Pinned: " .. data[i].name) or data[i].name)
 end
 for _, row in ipairs(navRows) do adapter.add(row[1]) end
 adapter.notifyDataSetChanged()
@@ -458,6 +801,14 @@ local function decodeCommunity(body)
       stations[#stations + 1] = {name = canonicalStationName(name, url), url = url, countrycode = code,
         tags = type(row.tags) == "string" and row.tags:sub(1, 600) or "",
         aliases = type(row.aliases) == "string" and row.aliases:sub(1, 300) or ""}
+      if type(row.alt) == "table" then
+        local alt = {}
+        for i, other in ipairs(row.alt) do
+          if i > 20 then break end
+          if type(other) == "string" and #other <= 2048 then alt[#alt + 1] = other end
+        end
+        stations[#stations].alt = alt
+      end
       seen[url] = true
     end
   end
@@ -774,7 +1125,19 @@ local function streamKey(url)
   if not scheme then return nil end
   local host = authority:lower():gsub(scheme == "https" and ":443$" or ":80$", "")
   local path, tail = suffix:match("^([^?#]*)(.*)$")
-  return host .. path:gsub("/+$", "") .. tail:gsub("#.*$", "")
+  -- StreamTheWorld changes server numbers; the mount name identifies the station.
+  if host:find("streamtheworld%.com") then
+    local mount = path:match("([^/]+)/*$")
+    if mount then return "stw:" .. mount:upper():gsub("%..*$", ""):gsub("_SC$", ""):gsub("AAC$", "") end
+  end
+  -- Radio Pakistan uses one port per channel, whatever the path (port 7000 is shared).
+  if host:find("^whmsonic%.radio%.gov%.pk:") and not host:find(":7000$") then return host end
+  tail = tail:gsub("#.*$", "")
+  local query = tail:lower()
+  if query:find("^%?type=http") or query:find("^%?nocache=") or query:find("^%?ver=") or
+     query:find("^%?rj%-") or query:find("^%?funcafe") then tail = "" end
+  path = path:gsub("/;stream%.mp3$", ""):gsub("/;stream%.nsv$", ""):gsub("[/;]+$", "")
+  return host .. path .. tail
 end
 -- Keep a single, repeat-free browse session per search, including across pages.
 -- A matching shared record takes precedence so its display name and link survive.
@@ -799,6 +1162,24 @@ local function newBrowseSession(identity, query, country, category, sort)
     common = {}, nextCommon = 1, seen = {}, live = {}, nextLive = 1, offset = 0,
     combined = {}, done = active_api == "", sort = sort}
   local needle = query:lower()
+  for _, url in ipairs(pins.dead) do
+    local keys = {}
+    appendKey(keys, "url:", streamKey(url))
+    reserveKeys(session.seen, keys)
+  end
+  -- Pinned stations open the list whenever they match the current filters.
+  for _, station in ipairs(pins.list) do
+    local code = station.countrycode or ""
+    if (country == "ALL" or code == "" or code == country) and hasCategory(station.tags or "", category) and
+       matchesSavedStation(station, query) then
+      local keys = {}
+      appendKey(keys, "url:", streamKey(station.url))
+      appendKey(keys, "station:", nameCountryKey(station.name, code))
+      session.seen["url:" .. (streamKey(station.url) or "")] = nil
+      reserveKeys(session.seen, keys)
+      session.combined[#session.combined+1] = station
+    end
+  end
   for _, station in ipairs(community.stations) do
     local haystack = (station.name .. " " .. station.countrycode .. " " ..
       station.tags .. " " .. station.aliases .. (isNaiSubahStream(station.url) and (" " .. NAI_SUBAH_SEARCH) or "")):lower()
@@ -807,7 +1188,13 @@ local function newBrowseSession(identity, query, country, category, sort)
       local keys = {}
       appendKey(keys, "url:", streamKey(station.url))
       appendKey(keys, "station:", nameCountryKey(station.name, station.countrycode))
-      if reserveKeys(session.seen, keys) then session.common[#session.common+1] = station end
+      if reserveKeys(session.seen, keys) then
+        session.common[#session.common+1] = station
+        for _, other in ipairs(station.alt or {}) do
+          local key = streamKey(other)
+          if key then session.seen["url:" .. key] = true end
+        end
+      end
     end
   end
   if sort == 4 or sort == 5 then
@@ -840,7 +1227,9 @@ local function acceptLiveRows(session, rows)
           appendKey(keys, "id:", row.stationuuid)
         end
         if reserveKeys(session.seen, keys) then
-          session.live[#session.live+1] = {name = name, url = url}
+          session.live[#session.live+1] = {name = name, url = url,
+            countrycode = type(row.countrycode) == "string" and row.countrycode:upper() or "",
+            tags = type(row.tags) == "string" and row.tags:sub(1, 600) or ""}
         end
       end
     end
@@ -975,7 +1364,7 @@ table.insert(filtered, v)
 end
 end
 toggleLoadingState(false)
-renderList(filtered, adapter, "Loaded " .. #filtered .. " favorite stations")
+renderList(pins.first(filtered), adapter, "Loaded " .. #filtered .. " favorite stations")
 return
 elseif view_mode == 2 then -- History
 local filtered = {}
@@ -1273,6 +1662,89 @@ end
 })
 timerDlg.show()
 end
+function pins.copy(text)
+  local ok = pcall(function()
+    this.getSystemService("clipboard").setPrimaryClip(ClipData.newPlainText("Station link", text))
+  end)
+  if not ok and service and service.copy then ok = pcall(function() service.copy(text) end) end
+  return ok
+end
+function pins.say(message)
+  Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+  speakText(message)
+end
+function pins.menu(station, adapter, view_mode, search)
+  local labels, actions = {}, {}
+  local function add(label, action)
+    labels[#labels + 1] = label
+    actions[#actions + 1] = action
+  end
+  local function reload()
+    reloadData(adapter, search.getText().toString())
+  end
+  add(isFavorite(station.url) and "Remove from favorites" or "Add to favorites", function()
+    local i = isFavorite(station.url)
+    if i then table.remove(favorites_list, i) else table.insert(favorites_list, station) end
+    saveFavorites()
+    pins.say((i and "Removed from favorites: " or "Added to favorites: ") .. station.name)
+    if view_mode == 1 then reload() end
+  end)
+  add(pins.index(station.url) and "Unpin station" or "Pin station", function()
+    local pinned = pins.toggle(station)
+    pins.say((pinned and "Pinned to the top: " or "Unpinned: ") .. station.name)
+    browseSession, browsePage = nil, 0
+    reload()
+  end)
+  add("Copy station link", function()
+    pins.say(pins.copy(station.url) and "Station link copied" or "Could not copy the link")
+  end)
+  if view_mode == 2 then
+    add("Remove from history", function()
+      for i, v in ipairs(history_list) do
+        if v.url == station.url then table.remove(history_list, i); break end
+      end
+      saveHistory()
+      pins.say("Removed from history: " .. station.name)
+      reload()
+    end)
+  elseif view_mode == 3 then
+    add("Remove station", function()
+      for i, v in ipairs(manual_list) do
+        if v.url == station.url then table.remove(manual_list, i); break end
+      end
+      saveManual()
+      for i = #history_list, 1, -1 do
+        if history_list[i].url == station.url then table.remove(history_list, i) end
+      end
+      saveHistory()
+      if pins.index(station.url) then pins.toggle(station) end
+      pins.say("Removed manual station " .. station.name)
+      reload()
+    end)
+  else
+    add("Copy name and link", function()
+      pins.say(pins.copy(station.name .. "\n" .. station.url) and "Name and link copied" or "Could not copy")
+    end)
+  end
+  local menuAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, labels)
+  local fields = {}
+  local dialog = LuaDialog(this)
+  dialog.setView(loadlayout({
+    LinearLayout, orientation = "vertical", layout_width = "fill", layout_height = "wrap_content",
+    {ListView, id = "lv_menu", layout_width = "fill", layout_height = "wrap_content", adapter = menuAdapter},
+    {Button, id = "btn_menu_close", text = "Close", layout_width = "fill", layout_height = "wrap_content"},
+  }, fields))
+  dialog.setTitle(station.name)
+  fields.btn_menu_close.setOnClickListener(View.OnClickListener{onClick = function() dialog.dismiss() end})
+  fields.lv_menu.setOnItemClickListener(AdapterView.OnItemClickListener{
+    onItemClick = function(parent, view, position, id)
+      dialog.dismiss()
+      local action = actions[position + 1]
+      if action then action() end
+    end
+  })
+  dialog.show()
+end
 local function showPlayerDialog()
 play_queue = station_list
 local playerLayout = {
@@ -1348,6 +1820,7 @@ playStation(current_station_index)
 end
 function showThinhDialog()
 loadFavorites()
+pins.load()
 loadHistory()
 loadManual()
 local refreshShared
@@ -1516,56 +1989,9 @@ end
 })
 lv_stations.setOnItemLongClickListener(AdapterView.OnItemLongClickListener{
 onItemLongClick = function(parent, view, position, id)
-local item_idx = position + 1
-local station = station_list[item_idx]
+local station = station_list[position + 1]
 if not station then return false end
-local view_mode = spin_view.getSelectedItemPosition()
-if view_mode == 2 then -- History mode
-for i, v in ipairs(history_list) do
-if v.url == station.url then
-table.remove(history_list, i)
-break
-end
-end
-saveHistory()
-Toast.makeText(this, "Removed from history", Toast.LENGTH_SHORT).show()
-speakText("Removed " .. station.name .. " from history")
-reloadData(adapter, edt_search.getText().toString())
-elseif view_mode == 3 then -- Manual mode
-for i, v in ipairs(manual_list) do
-if v.url == station.url then
-table.remove(manual_list, i)
-break
-end
-end
-saveManual()
-local history_changed = false
-for i = #history_list, 1, -1 do
-if history_list[i].url == station.url then
-table.remove(history_list, i)
-history_changed = true
-end
-end
-if history_changed then saveHistory() end
-Toast.makeText(this, "Removed from manual list", Toast.LENGTH_SHORT).show()
-speakText("Removed manual station " .. station.name)
-reloadData(adapter, edt_search.getText().toString())
-else -- Favorites or All mode
-local f_idx = isFavorite(station.url)
-if f_idx then
-table.remove(favorites_list, f_idx)
-Toast.makeText(this, "Removed from favorites", Toast.LENGTH_SHORT).show()
-speakText("Removed " .. station.name .. " from favorites")
-else
-table.insert(favorites_list, station)
-Toast.makeText(this, "Added to favorites", Toast.LENGTH_SHORT).show()
-speakText("Added " .. station.name .. " to favorites")
-end
-saveFavorites()
-if view_mode == 1 then
-reloadData(adapter, edt_search.getText().toString())
-end
-end
+pins.menu(station, adapter, spin_view.getSelectedItemPosition(), edt_search)
 return true
 end
 })
